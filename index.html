@@ -101,7 +101,8 @@ section{position:relative;padding-inline:var(--pad)}
 .card .more{display:grid;gap:10px;opacity:0;transform:translateY(16px);transition:.5s cubic-bezier(.16,1,.3,1)}
 .card::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 45%,#000d)}
 .card:hover canvas{transform:scale(1.07)}
-.card .real2{position:absolute;inset:0}.card.lit::after{background:linear-gradient(#0000 55%,#000c 88%)}
+.card .real2,.card .bw{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.card .bw{filter:grayscale(1) contrast(1.12) brightness(.82)}.card .bw,.card .real2:not(.flat){animation:near 11s ease-in-out infinite alternate}@keyframes near{from{transform:scale(1.01)}to{transform:scale(1.09)}}.card:hover canvas{transform:none}.card .more{opacity:1;transform:none;color:#c9c8c3;transition:color .5s}.card.lit .more{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.card .bw,.card .real2:not(.flat){animation:none}}.card.lit::after{background:linear-gradient(#0000 55%,#000c 88%)}
 .card:hover .more,.card.lit .more,.card:focus-visible .more{opacity:1;transform:none}
 @media(hover:none){.card .more{opacity:1;transform:none}}
 .note{padding:14px var(--pad) 0}
@@ -449,7 +450,7 @@ $('#act').innerHTML=ME.email?'<button class="pill" id="copy">Copy my email</butt
 $('#mail').innerHTML=ME.email?`<a href="mailto:${esc(ME.email)}">${esc(ME.email)}</a>`:esc(ME.place+', '+HOME);$('#quote').textContent=ME.statement;
 $('#soc').innerHTML=[['Wheel-Leg simulator',ME.simulator],...ME.socials].map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('');
 const tl=ME.tools.map(x=>`<span>${esc(x)}</span>`).join('');$('#tick').innerHTML=tl+tl+tl+tl;
-const card=(c,i,dup)=>`<div class="card" ${dup?'aria-hidden="true"':''}><canvas width="448" height="576" data-a="${c.art}"></canvas><canvas class="real2" width="700" height="900" data-f="${i}"></canvas><span class="cap"><h3>${esc(c.title)}</h3><span class="more"><span>${esc(c.text)}</span></span></span></div>`;
+const card=(c,i,dup)=>`<div class="card" ${dup?'aria-hidden="true"':''}>${c.photos?`<img class="bw" src="${c.photos[0][0]}" alt="" draggable="false" decoding="async">`:""}<canvas class="real2${c.map?" flat":""}" width="700" height="900" data-f="${i}"></canvas><span class="cap"><h3>${esc(c.title)}</h3><span class="more"><span>${esc(c.photos?c.photos[0][1]:"How far is it from Lusaka? Tap for the next city")}</span></span></span></div>`;
 $('#rail').innerHTML=ME.fields.map((c,i)=>card(c,i)).join('')+ME.fields.map((c,i)=>card(c,i,1)).join('');
 $('#bar2').innerHTML=C.map((c,i)=>`<button data-c="${i}" aria-label="${esc(c.title)}">${esc(c.title)}<i></i></button>`).join('');
 
@@ -477,7 +478,7 @@ rail.addEventListener('dragstart',e=>e.preventDefault());
 rail.addEventListener('scroll',()=>{if(performance.now()<rest)rx=rail.scrollLeft},{passive:true});
 rail.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){rest=performance.now()+4000;e.target.scrollIntoView({inline:'center',block:'nearest'})}});
 function strip(dt,now){if(now<rest)return;const half=rail.children[ME.fields.length].offsetLeft-rail.children[0].offsetLeft;
-  if(dn===null){rx+=vel;vel*=.94;if(!calm&&!rail.matches(':hover'))rx+=dt*46}
+  if(dn===null){rx+=vel;vel*=.94;if(!calm&&!rail.matches(':hover'))rx+=dt*62}
   rx=((rx%half)+half)%half;rail.scrollLeft=rx}
 
 /* ---------- project grid and case studies ---------- */
@@ -652,11 +653,11 @@ if(gl){
 
 /* ---------- everything tied to scroll ---------- */
 const fills=$$('[data-fill]').map(e=>[e,$$('span',e)]),lits=$$('[data-lit]'),gaps=$$('.gap').map(e=>[e,$('.fl',e),$('.nd',e)]),links=$$('.side a'),secs=links.map(a=>$(a.getAttribute('href')));
-const live=$$('.card canvas[data-a]');let lv=0;live.forEach(c=>art(c,+c.dataset.a,3));
+const live=$$('.card canvas[data-a]');let lv=0;
 function drift(n){if(calm||rail.getBoundingClientRect().bottom<0||rail.getBoundingClientRect().top>innerHeight)return;for(let k=0;k<live.length;k++){const c=live[lv=(lv+1)%live.length],r=c.getBoundingClientRect();if(r.right>0&&r.left<innerWidth)return art(c,+c.dataset.a,3+n/1000)}}
 /* ---------- real work breaks through the drawings, tile by tile ---------- */
 const RC=$$('.real2').map(c=>({c,g:c.getContext('2d'),card:c.parentElement,f:ME.fields[c.dataset.f],p:0,n:0,t0:0,src:null,old:null,cap:$('.more span',c.parentElement)})),TX=14,TY=18,TH=(q=>Array.from({length:TX*TY},(_,i)=>.62*q()+.3*(1-(i/TX|0)/TY)))(rnd(41)),IMG={};
-const load2=u=>IMG[u]||(IMG[u]=Object.assign(new Image,{src:u}));let near=false;new IntersectionObserver(v=>{if(v[0].isIntersecting&&!near){near=true;ME.fields.forEach(f=>f.photos&&load2(f.photos[0][0]))}},{rootMargin:'60%'}).observe(rail);
+RC.forEach(o=>o.bw=$('.bw',o.card));const load2=u=>IMG[u]||(IMG[u]=Object.assign(new Image,{src:u}));let near=false;new IntersectionObserver(v=>{if(v[0].isIntersecting&&!near){near=true;ME.fields.forEach(f=>f.photos&&load2(f.photos[0][0]))}},{rootMargin:'60%'}).observe(rail);
 function mapArt(o,t){const c=o.map||(o.map=Object.assign(document.createElement('canvas'),{width:700,height:900})),g=c.getContext('2d'),w=700,h=900,lo0=-14,lo1=66,k=w/(lo1-lo0),X=l=>(l-lo0)*k,Y=l=>h*.46-(l-9)*k,n=ME.cities.length,i=((o.n%n)+n)%n,[nm,lo,la]=ME.cities[i],e=clamp((t-o.t0)/900),q=1-(1-e)**3;
   g.fillStyle='#070707';g.fillRect(0,0,w,h);g.fillStyle='#f8f7f4';for(let a=-46;a<66;a+=1.7)for(let l=lo0;l<lo1;l+=1.7){const on=isLand(l,a);g.globalAlpha=on?.62:.1;g.beginPath();g.arc(X(l),Y(a),on?3.6:1.6,0,7);g.fill()}
   g.globalAlpha=1;g.strokeStyle='#f8f7f4';g.lineWidth=5;g.lineCap='round';g.beginPath();for(let j=0;j<=40;j++){const v=hop(LUN,[lo,la],Math.max(.001,j/40*q));g.lineTo(X(v[0]),Y(v[1]))}g.stroke();
@@ -666,13 +667,13 @@ function tiles(o,src,p){const g=o.g,W=700,H=900,sw=src.width,sh=src.height,s=Mat
   for(let i=0;i<TX*TY;i++){const k=clamp((p-TH[i]*.8)/.2);if(k<=0)continue;const x=i%TX*tw,y=(i/TX|0)*th,q=1-(1-k)**3,a=tw*q+.6,b=th*q+.6,px=x+(tw-a)/2,py=y+(th-b)/2;g.drawImage(src,ox+px/s,oy+py/s,a/s,b/s,px,py,a,b)}}
 function breakin(dt,now){const rr=rail.getBoundingClientRect(),H=innerHeight,W=innerWidth;if(rr.bottom<0||rr.top>H)return;const seen=rr.top<H*.72&&rr.bottom>H*.2;
   for(const o of RC){const b=o.card.getBoundingClientRect(),m=(b.left+b.width/2)/W,vis=b.right>0&&b.left<W,on=vis&&seen&&(o.card.matches(':hover')||(W<800?m>.2&&m<.8:m>.3&&m<.72));
-    if(!on&&o.p<=0)continue;if(!vis){o.p=0;o.on=false;o.old=null;o.g.clearRect(0,0,700,900);o.card.classList.remove('lit');continue}
+    if(o.f.photos&&o.p<=0&&o.bw.getAttribute('src')!=o.f.photos[o.n][0])o.bw.src=o.f.photos[o.n][0];if(!on&&o.p<=0&&o.f.photos)continue;if(!vis){o.p=0;o.on=false;o.old=null;o.g.clearRect(0,0,700,900);o.card.classList.remove('lit');continue}
     const ph=o.f.photos,len=ph?ph.length:ME.cities.length;
     if(on&&!o.on){o.t0=now;o.q=calm?1:0}o.on=on;
-    if(on&&now-o.t0>(ph?4200:3000)&&len>1&&!calm){o.n=(o.n+1)%len;o.t0=now;if(ph){o.old=o.src;o.q=0}}
+    if((on||!ph)&&now-o.t0>(ph?3600:3000)&&len>1&&!calm){o.n=(o.n+1)%len;o.t0=now;if(ph){o.old=o.src;o.q=0}}
     const src=ph?load2(ph[o.n][0]):mapArt(o,now);if(ph&&!src.naturalWidth)continue;o.src=src;if(ph&&len>1)load2(ph[(o.n+1)%len][0]);
-    const was=o.p,wq=o.q;o.p=clamp(o.p+(on?dt/(calm?.01:1.1):-dt/.7));if(o.old){o.q=clamp(o.q+dt/1.1);if(o.q>=1||o.p<=0)o.old=null}
-    const cap=ph?ph[o.n][1]:'How far is it from Lusaka? Tap for the next city';o.card.classList.toggle('lit',on);const want=on?cap:o.f.text;if(o.cap.textContent!=want)o.cap.textContent=want;
+    const was=o.p,wq=o.q;o.p=clamp(o.p+(on||!ph?dt/(calm?.01:1.1):-dt/.7));if(o.old){o.q=clamp(o.q+dt/1.1);if(o.q>=1||o.p<=0)o.old=null}
+    const cap=ph?ph[o.n][1]:'How far is it from Lusaka? Tap for the next city';o.card.classList.toggle('lit',on);if(o.cap.textContent!=cap)o.cap.textContent=cap;if(ph&&!o.old&&o.p>=1&&o.bw.getAttribute('src')!=ph[o.n][0])o.bw.src=ph[o.n][0];
     if(was==o.p&&!o.old&&wq==o.q&&ph&&o.done==o.n)continue;o.done=o.n;o.g.clearRect(0,0,700,900);if(o.old){tiles(o,o.old,o.p);tiles(o,src,Math.min(o.p,o.q))}else tiles(o,src,o.p)}}
 rail.addEventListener('click',e=>{const c=e.target.closest('.card'),o=c&&RC.find(x=>x.card==c);if(!o||moved>6)return;const now=performance.now(),len=o.f.photos?o.f.photos.length:ME.cities.length;if(o.p<=.5||len<2)return;o.n=(o.n+1)%len;o.t0=now;if(o.f.photos){o.old=o.src;o.q=0}});
 const trip=$('.trip'),fly=$('.fly'),gen=$('.gen'),tH=$('#tp h2'),tF=$$('#tp figure:not(.won)'),tW=$('.won'),tS=$('.shade'),tX=$('.wt'),fH=$$('.fp h2'),gF=$$('#r6 figure');
