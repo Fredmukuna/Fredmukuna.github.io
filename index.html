@@ -311,13 +311,13 @@ section{position:relative;padding-inline:var(--pad)}
 .foot{background:var(--ink);color:#000}
 .foot div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-left:var(--pad);border-bottom:1px solid #d9d8d4;min-height:52px}
 .foot nav{display:flex;flex-wrap:wrap}.foot nav a{padding:16px 22px;border-left:1px solid #d9d8d4;transition:.3s}.foot nav a:hover{background:#000;color:var(--ink)}
-.foot>strong{display:block;overflow:hidden;white-space:nowrap;font-weight:700;letter-spacing:-.05em;line-height:.86;text-transform:uppercase;padding:26px var(--pad) 30px;font-size:15vw}
+.foot #car{display:block;width:100%;height:clamp(340px,44vw,720px);background:#000;cursor:pointer;touch-action:manipulation}
 @media(max-width:600px){.foot nav a{padding-inline:14px}.foot nav a:first-child{border:0;padding-left:0}}
 </style>
 <section class="end" id="contact"><h2>Let’s make<br>something<br>together</h2>
   <span id="act"></span><p class="m" id="mail"></p></section>
 </main>
-<footer class="foot"><div class="m"><span>Find me on</span><nav id="soc" aria-label="Social links"></nav></div><div class="m"><span>© 2026 <span data-name>Fred Mukuna</span></span></div><strong id="mark" data-name aria-hidden="true">Fred Mukuna</strong></footer>
+<footer class="foot"><div class="m"><span>Find me on</span><nav id="soc" aria-label="Social links"></nav></div><div class="m"><span>© 2026 <span data-name>Fred Mukuna</span></span></div><canvas id="car" role="img" aria-label="Fred Mukuna’s smiling face, made of dots, turns into a car on the moon and then into a drone, with rockets and spaceships behind"></canvas></footer>
 
 <dialog id="film" aria-label="Showreel"><button class="pill x">Close</button><div style="height:100%" id="filmbox"></div></dialog>
 <style>
@@ -729,7 +729,7 @@ function scroll(){const s=scrollY,H=innerHeight;if(s==last)return;last=s;const m
   stack.forEach(([e,d,w],i)=>{const t=e.getBoundingClientRect().top;if(t>H)return;const k=clamp(1-t/H),n=stack[i+1]?clamp(1-stack[i+1][0].getBoundingClientRect().top/H):0,z=1-(1-k)**2;
     w.style.transform=`rotateX(${(1-z)*32}deg) rotateY(${-7*(1-n)*z}deg) translateY(${(1-z)*90}px)`;d.style.transform=n?`scale(${1-n*.1})`:'none';d.style.filter=n?`brightness(${1-n*.5})`:'none'});
   for(const[e,l,n]of gaps){const r=e.getBoundingClientRect(),k=clamp((H*.6-r.top)/r.height);l.style.transform=`scaleY(${k})`;n.style.top=k*100+'%';e.classList.toggle('in',k>.985);e.classList.toggle('half',k>.45)}}
-function size(){const m=$('#mark'),cs=getComputedStyle(m);m.style.fontSize='100px';const g=document.createRange();g.selectNodeContents(m);const w=g.getBoundingClientRect().width;m.style.fontSize=Math.min(420,100*(m.clientWidth-2*parseFloat(cs.paddingLeft))/w)+'px';measure();last=-1}
+function size(){measure();last=-1}
 let lw=0,lh=0;addEventListener('resize',()=>{if(innerWidth==lw&&Math.abs(innerHeight-lh)<120)return;lw=innerWidth;lh=innerHeight;size()});
 size();document.fonts?.ready.then(size);addEventListener('load',size);
 let pt=performance.now();(function loop(n){const dt=Math.min(.05,Math.max(0,(n-pt)/1000));pt=n;scroll();strip(dt,n);breakin(dt,n);reel(n);drift(n);draw(dt,n);requestAnimationFrame(loop)})(pt);
@@ -737,5 +737,6 @@ let pt=performance.now();(function loop(n){const dt=Math.min(.05,Math.max(0,(n-p
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:calm?'auto':'smooth'})}));
 }
 </script>
+<script src="footer.js"></script>
 </body>
 </html>

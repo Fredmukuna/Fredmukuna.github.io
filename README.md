@@ -22,6 +22,7 @@ Open `index.html` and look for `EDIT THIS PART`. Name, email, projects, tools, l
 |---|---|
 | `index.html` | The whole website |
 | `shapes.js` | Points for the particle shapes |
+| `footer.js` | The face, car and drone scene at the bottom |
 | `*.jpg` | Photos and project pictures |
 | `wheel-leg*.mp4` | The Wheel-Leg robot film |
 
