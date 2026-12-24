@@ -296,9 +296,11 @@ section{position:relative;padding-inline:var(--pad)}
 .ab.free{position:relative}.ab.free canvas{width:136%;margin:-14% -18% -8%;-webkit-mask:radial-gradient(56% 54% at 50% 50%,#000 52%,#0000);mask:radial-gradient(56% 54% at 50% 50%,#000 52%,#0000);transition:transform 1s cubic-bezier(.16,1,.3,1)}.ab.free:hover canvas{transform:scale(1.06)}
 .ab.free h3,.ab.free p{position:relative}
 @media(max-width:800px){.ab.free canvas{width:118%;margin:-10% 0 -6% -18%}}
+.ab.orbit:nth-child(n){grid-column:1/-1;margin:2vh calc(var(--pad)*-1) 0;position:relative}.ab.orbit canvas{display:block;aspect-ratio:auto;height:clamp(560px,100vh,1000px);cursor:grab;touch-action:pan-y}.ab.orbit canvas:active{cursor:grabbing}
+.ab.orbit h3,.ab.orbit p{position:absolute;left:var(--pad);pointer-events:none;margin:0}.ab.orbit h3{bottom:23%;font-size:clamp(40px,6vw,110px);letter-spacing:-.05em;line-height:.88;max-width:4.5em}.ab.orbit p{bottom:12%;max-width:24em}
 .ab h3{font-size:clamp(24px,2.4vw,38px);margin:18px 0 8px;font-weight:500}
 .ab p{color:#c4c3bf}
-@media(max-width:800px){.about{gap:8vh 16px}.ab:nth-child(n){grid-column:1/10;margin:0}.ab:nth-child(even){grid-column:4/13}}
+@media(max-width:800px){.ab.orbit h3{bottom:20%}.ab.orbit p{bottom:8%;right:var(--pad)}.about{gap:8vh 16px}.ab:nth-child(n){grid-column:1/10;margin:0}.ab:nth-child(even){grid-column:4/13}}
 </style>
 <section class="quote"><div><h2 data-fill id="quote"></h2><p class="m"><span data-name>Fred Mukuna</span>, <span id="place"></span></p></div></section>
 <section class="about" id="about"></section>
@@ -387,7 +389,7 @@ const ME={
     {title:"Fred Mukuna",image:"ph-me.jpg",look:"me",text:"I’m a creative, developer and maker from Lusaka, Zambia. Find my code on GitHub under Fredmukuna."},
     {title:"Robotics",image:"kit-front.jpg",look:"free",text:"Robots, a controller board and a coding app, made with the team at Plastal-Bot Builders."},
     {title:"Websites and apps",art:16,text:"Shops, schools, studios and coding tools, each online at its own link."},
-    {title:"Space and Earth",art:11,text:"Orbits, satellites, maps and coordinates."}]
+    {title:"Space and Earth",art:11,look:"orbit",text:"A rocket going round the Earth, showing the exact place below it. Drag the Earth to turn it."}]
 };
 </script>
 <script>
@@ -451,7 +453,7 @@ const stats=ME.numbers;
 $('#grid').innerHTML=stats.map(s=>`<div class="st"><span class="m dim">${s[0]}</span><b data-n="${s[1]}">${s[1].toLocaleString("en")}</b></div>`).join('')+
   `<button class="now" id="now"><span class="m" id="nk"></span><canvas width="960" height="600"></canvas><h3 id="nt"></h3><span id="nx"></span></button>`+
   P.map((p,i)=>`<button class="cell" data-p="${i}" style="--c:${P.length<3?4:P.length<5?2:1}"><span class="m">${esc(p.kind)}</span><b>${esc(p.title)}</b></button>`).join('');
-$$('.ab canvas').forEach((c,i)=>pic(c,ME.about[i],2));
+$$('.ab canvas').forEach((c,i)=>{if(ME.about[i].look!='orbit')pic(c,ME.about[i],2)});
 $$('[data-fill]').forEach(e=>e.innerHTML=e.textContent.trim().split(/\s+/).map(w=>`<span>${esc(w)}</span>`).join(' '));
 $$('.quote h2 span').forEach(s=>s.style.opacity=.13);
 
@@ -621,7 +623,7 @@ if(gl){
     K=[[0,'hero',hx,.42,hs,1],[H*.12,'hero',hx,.42,hs,1],[y('.strip')+H*.1,'cloud',.5,.5,S*.6,.45],
       [y('.intro')-H*.15,'swarm',nar?.6:.72,.3,S*.3,1],[y('.intro')+H*.45,'swarm',.27,.62,S*.34,1],[y('.real')-H*.2,'cloud',.5,.5,S*.6,.35],
       [fl-H*.2,'cloud',.5,.5,S*.6,.35],[y('.play')-H*.3,'cloud',.5,.5,S*.6,.3],[y('.play')+h('.play')-H*.6,'cloud',.5,.5,S*.6,.3],
-      [y('.trip')-H*.3,'cloud',.5,.5,S*.45,.6],[y('.trip')+h('.trip')-H*1.7,'cloud',.5,.5,S*2.3,.8],...[[-.02,.95],[.09,.95],[.2,.6],[.34,.6],[.44,.95],[.56,.95],[.67,.6],[.79,.6],[.9,.95],[1,1.05]].map(([t,z])=>[y('.fly')+t*(h('.fly')-H),'flight',.5,.5,S*z,1]),[y('.gen')+H*.2,'cloud',.5,.5,S*.6,.35],[q-H*1.3,'cloud',.5,.5,S*.6,.35],[q-H*.55,'planet',.5,qh,S*.5,.6],[q+h('.quote')*.55-H*.4,'planet',.5,qh,S*.5,.6],[y('.about')+H*.1,'band',nar?.7:.55,.5,S*.3,nar?.35:.8],[y('.about')+h('.about')*.55,'band',.3,.55,S*.3,nar?.35:.8],
+      [y('.trip')-H*.3,'cloud',.5,.5,S*.45,.6],[y('.trip')+h('.trip')-H*1.7,'cloud',.5,.5,S*2.3,.8],...[[-.02,.95],[.09,.95],[.2,.6],[.34,.6],[.44,.95],[.56,.95],[.67,.6],[.79,.6],[.9,.95],[1,1.05]].map(([t,z])=>[y('.fly')+t*(h('.fly')-H),'flight',.5,.5,S*z,1]),[y('.gen')+H*.2,'cloud',.5,.5,S*.6,.35],[q-H*1.3,'cloud',.5,.5,S*.6,.35],[q-H*.55,'planet',.5,qh,S*.5,.6],[q+h('.quote')*.55-H*.4,'planet',.5,qh,S*.5,.6],[y('.about')+H*.1,'cloud',.5,.5,S*.6,.4],[y('.about')+h('.about')*.55,'cloud',.5,.5,S*.6,.3],
       [en-H*.25,'horizon',.5,hz,Math.max(W*.5,460),1],[en+H*3,'horizon',.5,hz,Math.max(W*.5,460),1]]
   };
   const rot=(x,y,z)=>{const a=Math.cos(x),b=Math.sin(x),c=Math.cos(y),d=Math.sin(y),e=Math.cos(z),f=Math.sin(z);return[c*e,a*f+b*d*e,b*f-a*d*e,-c*f,a*e-b*d*f,b*e+a*d*f,d,-b*c,a*c]};
@@ -705,6 +707,33 @@ $('#run').onclick=run;$('#wipe').onclick=()=>{prog=[];reps=1;edit()};$('#less').
 $('.eg').onclick=e=>{const i=e.target.dataset.e;if(!i)return;const any=l=>l[Math.random()*l.length|0];if(i=='3'){prog=[['F',any([2,3,4,5])],[any(['L','R']),any([60,90,120,144])],['F',any([1,2,3])],[any(['L','R']),any([15,30,45,170])],['C',0]];reps=24}else{prog=EG[i][0].map(x=>[...x]);reps=EG[i][1]}bits();run()};
 new IntersectionObserver(v=>{const on=v[0].isIntersecting;if(on&&!started)run();if(on&&!fc._t){const f=n=>{if(!fc._t)return;if(!done)drawFloor(n);fc._t=requestAnimationFrame(f)};fc._t=requestAnimationFrame(f)}else if(!on){cancelAnimationFrame(fc._t);fc._t=0}},{threshold:.25}).observe(fc);
 addEventListener('resize',()=>{if(done)drawFloor(started&&segs.length?1e12:0)});drawFloor(0,1);
+/* ---------- Space and Earth: a rocket in orbit, with the real place below it ---------- */
+{const c=$('.ab.orbit canvas'),g=c.getContext('2d'),rg=rnd(77),D2=Math.PI/180;let w,h,Rr,X0,Y0,s,rot=-ME.lon*D2,push=0,hold=null,on=false,th=-1.1,last=0,track=[],tick=0;
+const INC=40*D2,ORB=1.46,LAND2=[],SEA=[];for(let i=0;i<15000;i++){const y=1-2*(i+.5)/15000,q=Math.sqrt(1-y*y),a=i*2.399963,x=Math.cos(a)*q,z=Math.sin(a)*q,lo=((Math.atan2(x,z)/D2+540)%360)-180,la=Math.asin(y)/D2;if(isLand(lo,la))LAND2.push([x,y,z,.55+.45*rg()]);else if(i%9==0)SEA.push([x,y,z,.2])}
+for(const la of[-60,-30,0,30,60])for(let i=0;i<150;i++){const a=i/150*TAU,q=Math.cos(la*D2);SEA.push([Math.cos(a)*q,Math.sin(la*D2),Math.sin(a)*q,la?.24:.42])}
+/* the rocket, nose at +x */const RK=[],edge=(a,b,n,k=0)=>{for(let i=0;i<=n;i++)RK.push([a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n,1,k])};
+for(const q of[1,-1]){edge([-1,.24*q],[.45,.24*q],26);for(let i=0;i<=18;i++){const t=i/18;RK.push([.45+.75*t,.24*q*Math.sqrt(1-t*t)*(1-.12*t),1,0])}edge([-1,.24*q],[-1.32,.62*q],8);edge([-1.32,.62*q],[-.95,.56*q],6);edge([-.95,.56*q],[-.45,.24*q],10)}
+for(const x of[-1,-.72,.42])edge([x,-.24],[x,.24],9,x==-.72?1:0);edge([-1,-.15],[-1.14,-.2],3);edge([-1,.15],[-1.14,.2],3);edge([-1.14,-.2],[-1.14,.2],8);for(let i=0;i<20;i++){const a=i/20*TAU;RK.push([.12+Math.cos(a)*.11,Math.sin(a)*.11,1,2])}for(let i=0;i<170;i++)RK.push([-1+1.75*rg(),(rg()-.5)*.44,.25+.45*rg(),0]);
+const STR=Array.from({length:150},()=>[rg(),rg(),rg()]),KC=['#f8f7f4','#3fb874','#ffe2a0'];
+const fit=()=>{const d=Math.min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);const nar=w<700;Rr=nar?Math.min(w*.285,h*.27):Math.min(h*.31,w*.21);X0=nar?w*.5:w*.6;Y0=nar?h*.4:h*.48;s=Math.max(1.1,Rr/190)};fit();addEventListener('resize',fit);
+/* from a point beside the Earth to a point on the screen */const TI=.3,RO=-.2,cT=Math.cos(TI),sT=Math.sin(TI),cR=Math.cos(RO),sR=Math.sin(RO),V=[0,0,0],see=(x,y,z)=>{const Y=y*cT-z*sT,Z=y*sT+z*cT;V[0]=X0+(x*cR-Y*sR)*Rr;V[1]=Y0-(x*sR+Y*cR)*Rr;V[2]=Z;return V},spin=(p,f)=>{const q=Math.cos(rot),e=Math.sin(rot);return f(p[0]*q+p[2]*e,p[1],-p[0]*e+p[2]*q)},orb=(a,r=ORB)=>[Math.cos(a)*r,Math.sin(a)*Math.sin(INC)*r,-Math.sin(a)*Math.cos(INC)*r],back=(x,y,z)=>V[2]<0&&Math.hypot(V[0]-X0,V[1]-Y0)<Rr*1.005;
+const glob=(lo,la)=>[Math.sin(lo*D2)*Math.cos(la*D2),Math.sin(la*D2),Math.cos(lo*D2)*Math.cos(la*D2)],label=(x,y,a,b,al,gap=16)=>{y=clamp(y,104,h-34);g.globalAlpha=al;g.font='400 13px "Geist Mono",monospace';const W=Math.max(g.measureText(a).width,g.measureText(b).width),r=x+W+gap+14<w,X=Math.max(10,r?x+gap:x-gap-W);g.fillStyle='#000';g.globalAlpha=al*.72;g.fillRect(X-6,y-15,W+12,b?40:21);g.globalAlpha=al;g.fillStyle='#f8f7f4';g.fillText(a,X,y);if(b){g.fillStyle='#a3a29e';g.fillText(b,X,y+18)}};
+c.onpointerdown=e=>{hold=e.clientX;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(hold===null)return;push=(e.clientX-hold)/Rr*.9;rot+=push;hold=e.clientX};c.onpointerup=c.onpointercancel=()=>hold=null;
+function paint(t,dt){if(hold===null){push*=.95;rot+=dt*.075+push}th+=dt*.5;g.clearRect(0,0,w,h);const dot=(x,y,z)=>g.fillRect(x,y,z,z);
+ g.fillStyle='#f8f7f4';for(const q of STR){g.globalAlpha=(.15+.5*q[2])*(.6+.4*Math.sin(t*(1+q[2])+q[0]*50));dot(q[0]*w,q[1]*h,.8+q[2])}
+ /* where the rocket is, and the place under it */const P0=orb(th),qr=Math.cos(-rot),er=Math.sin(-rot),gx=P0[0]*qr+P0[2]*er,gz=-P0[0]*er+P0[2]*qr,la=Math.asin(P0[1]/ORB)/D2,lo=Math.atan2(gx,gz)/D2;if(t-tick>.09){tick=t;track.push([lo,la]);if(track.length>90)track.shift()}
+ const ring=front=>{for(let i=0;i<260;i++){const p=orb(i/260*TAU);see(...p);if((V[2]>=0)!=front||back())continue;g.fillStyle='#f8f7f4';g.globalAlpha=front?.42:.2;dot(V[0],V[1],s)}};
+ const flame=front=>{for(let i=0;i<150;i++){const k=i/150,a=th-.085-k*.95,j=((i*7.3)%1-.5)*(.02+k*.09),p=orb(a,ORB+j);p[1]+=((i*3.7)%1-.5)*(.02+k*.09);see(...p);if((V[2]>=0)!=front||back())continue;g.fillStyle=k<.12?'#ffe2a0':k<.27?'#ff9a4a':'#f8f7f4';g.globalAlpha=(1-k)**1.6*(front?1:.6);dot(V[0],V[1],s*(1.7-k))}};
+ const rocket=()=>{see(...P0);if(back())return;const x=V[0],y=V[1],z=V[2];see(...orb(th+.03));const a=Math.atan2(V[1]-y,V[0]-x),fs=clamp(Math.hypot(V[0]-x,V[1]-y)/(.03*ORB*Rr),.45,1),K=Rr*(w<700?.25:.22)*(1+z*.16),ca=Math.cos(a),sa=Math.sin(a);g.globalAlpha=1;g.fillStyle='#000';g.beginPath();for(const q of[[-1,-.24],[.5,-.24],[1.18,0],[.5,.24],[-1,.24]])g.lineTo(x+(q[0]*fs*ca-q[1]*sa)*K,y+(q[0]*fs*sa+q[1]*ca)*K);g.fill();for(const q of RK){g.fillStyle=KC[q[3]];g.globalAlpha=q[2]*(z<0?.65:1);dot(x+(q[0]*fs*ca-q[1]*sa)*K-s/2,y+(q[0]*fs*sa+q[1]*ca)*K-s/2,s*1.15)}};
+ const front=(see(...P0),V[2]>=0);ring(false);flame(false);if(!front)rocket();
+ /* the Earth */const gl=g.createRadialGradient(X0,Y0,Rr*.9,X0,Y0,Rr*1.35);gl.addColorStop(0,'rgba(248,247,244,.13)');gl.addColorStop(1,'rgba(248,247,244,0)');g.globalAlpha=1;g.fillStyle=gl;g.fillRect(X0-Rr*1.4,Y0-Rr*1.4,Rr*2.8,Rr*2.8);g.fillStyle='#000';g.beginPath();g.arc(X0,Y0,Rr,0,TAU);g.fill();g.fillStyle='#f8f7f4';
+ for(const L of[SEA,LAND2])for(const p of L){spin(p,see);if(V[2]<.02)continue;const li=clamp(.35+.75*((X0-V[0])/Rr*.55+(Y0-V[1])/Rr*.45+V[2]*.62));g.globalAlpha=p[3]*(.4+.95*li)*Math.min(1,V[2]*5);dot(V[0],V[1],L==LAND2?s*1.25:s)}
+ for(let i=0;i<300;i++){const a=i/300*TAU;g.globalAlpha=.25+.6*clamp(-Math.cos(a)*.6-Math.sin(a)*.5+.2);dot(X0+Math.cos(a)*Rr,Y0+Math.sin(a)*Rr,s)}
+ track.forEach((q,i)=>{spin(glob(...q),see);if(V[2]<.04)return;g.fillStyle='#ffe2a0';g.globalAlpha=i/track.length*.95;dot(V[0]-s,V[1]-s,s*1.8)});
+ /* the line down to the ground */const G=P0.map(v=>v/ORB);see(...G);const gv=V[2]>.03,ux=V[0],uy=V[1];see(...P0);const rx=V[0],ry=V[1],hid=back();if(gv&&!hid){g.fillStyle='#ffe2a0';for(let i=1;i<16;i++){g.globalAlpha=.75;dot(rx+(ux-rx)*i/16,ry+(uy-ry)*i/16,s)}for(let i=0;i<26;i++){const a=i/26*TAU;g.globalAlpha=.9;dot(ux+Math.cos(a)*7,uy+Math.sin(a)*5,s)}}
+ /* Lusaka */spin(glob(ME.lon,ME.lat),see);const dl=Math.acos(clamp(Math.sin(la*D2)*Math.sin(ME.lat*D2)+Math.cos(la*D2)*Math.cos(ME.lat*D2)*Math.cos((lo-ME.lon)*D2),-1,1))/D2,near=dl<15;if(V[2]>.06){const lx=V[0],ly=V[1],pu=(t*.8)%1;g.fillStyle='#e5322d';g.globalAlpha=1;g.beginPath();g.arc(lx,ly,s*2.7,0,TAU);g.fill();for(let i=0;i<34;i++){const a=i/34*TAU;g.globalAlpha=1-pu;dot(lx+Math.cos(a)*(5+pu*17),ly+Math.sin(a)*(5+pu*17),s)}if(!near)label(lx,ly+4,ME.place.split(',')[0],w<700?'':HOME,Math.min(1,V[2]*3))}
+ ring(true);flame(true);if(front)rocket();see(...P0);if(!hid)label(rx,ry+(ry<Y0?-1:1)*Rr*.3,coord(la,'N','S')+', '+coord(lo,'E','W'),near?'Passing near '+ME.place.split(',')[0]:isLand(lo,la)?'Over land':'Over the ocean',1,Rr*.16);g.globalAlpha=1}
+if(calm){rot=-ME.lon*D2+.3;th=-.6;for(let i=0;i<40;i++)track.push([0,0]);track=[];paint(1,0)}else new IntersectionObserver(v=>{const n=v[0].isIntersecting;if(n&&!on){on=true;last=performance.now();const f=q=>{if(!on)return;paint(q/1000,Math.min(.05,Math.max(0,q-last)/1000));last=q;requestAnimationFrame(f)};requestAnimationFrame(f)}else if(!n)on=false},{rootMargin:'10%'}).observe(c)}
 const photos=$$('.ph,.ab.me').map(e=>[e,$('img',e)]);if(calm)photos.forEach(p=>p[0].classList.add('on'));
 const stack=$$('.site').map(e=>[e,e.firstElementChild,$('.win',e)]);let last=-1;
 function scroll(){const s=scrollY,H=innerHeight;if(s==last)return;last=s;const max=document.documentElement.scrollHeight-H;
