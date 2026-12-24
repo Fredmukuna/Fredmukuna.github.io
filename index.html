@@ -291,7 +291,7 @@ section{position:relative;padding-inline:var(--pad)}
 .ab:nth-child(1){grid-column:1/7}.ab:nth-child(2){grid-column:8/12;margin-top:22vh}.ab:nth-child(3){grid-column:4/8}.ab:nth-child(4){grid-column:9/13;margin-top:16vh}
 .ab canvas{width:100%;aspect-ratio:5/6}
 .ab.me canvas{filter:grayscale(1) contrast(1.05) brightness(.8);transition:filter 1.4s cubic-bezier(.16,1,.3,1)}.ab.me.on canvas,.ab.me:hover canvas{filter:none}.ab.me h3{font-size:clamp(32px,3.6vw,62px);font-weight:600}
-.ab.free{position:relative}.ab.free canvas{width:136%;margin:-14% -18% -8%;-webkit-mask:radial-gradient(56% 54% at 50% 50%,#000 52%,#0000);mask:radial-gradient(56% 54% at 50% 50%,#000 52%,#0000);transition:transform 1s cubic-bezier(.16,1,.3,1)}.ab.free:hover canvas{transform:scale(1.06)}
+.ab.free:nth-child(n){position:relative;grid-column:7/13;align-self:center;margin-top:10vh}.ab.free canvas{display:block;width:104%;margin-left:-4%;aspect-ratio:1500/889;transition:transform 1s cubic-bezier(.16,1,.3,1)}.ab.free:hover canvas{transform:scale(1.03)}
 .ab.free h3,.ab.free p{position:relative}
 @media(max-width:800px){.ab.free canvas{width:118%;margin:-10% 0 -6% -18%}}
 .ab.sky2:nth-child(n){grid-column:1/-1;margin:6vh calc(var(--pad)*-1) 0;position:relative;overflow:hidden}.ab.sky2 canvas{display:block;aspect-ratio:auto;height:clamp(620px,104vh,1040px)}
@@ -303,7 +303,7 @@ section{position:relative;padding-inline:var(--pad)}
 .ab.orbit h3,.ab.orbit p{position:absolute;left:var(--pad);pointer-events:none;margin:0}.ab.orbit h3{bottom:23%;font-size:clamp(40px,6vw,110px);letter-spacing:-.05em;line-height:.88;max-width:4.5em}.ab.orbit p{bottom:12%;max-width:24em}
 .ab h3{font-size:clamp(24px,2.4vw,38px);margin:18px 0 8px;font-weight:500}
 .ab p{color:#c4c3bf}
-@media(max-width:800px){.ab.sky2 h3{bottom:16.5%}.ab.sky2 p{right:var(--pad);bottom:7%;max-width:24em}.prg{right:auto;left:var(--pad);bottom:26%;line-height:1.6}.ab.orbit h3{bottom:20%}.ab.orbit p{bottom:8%;right:var(--pad)}.about{gap:8vh 16px}.ab:nth-child(n){grid-column:1/10;margin:0}.ab:nth-child(even){grid-column:4/13}}
+@media(max-width:800px){.ab.sky2 h3{bottom:16.5%}.ab.sky2 p{right:var(--pad);bottom:7%;max-width:24em}.prg{right:auto;left:var(--pad);bottom:26%;line-height:1.6}.ab.orbit h3{bottom:20%}.ab.orbit p{bottom:8%;right:var(--pad)}.about{gap:8vh 16px}.ab:nth-child(n){grid-column:1/10;margin:0}.ab:nth-child(even){grid-column:4/13}.ab.free:nth-child(n){grid-column:1/-1;margin:0}.ab.free canvas{width:100%;margin:0}}
 </style>
 <section class="quote"><div><h2 data-fill id="quote"></h2><p class="m"><span data-name>Fred Mukuna</span>, <span id="place"></span></p></div></section>
 <section class="about" id="about"></section>
@@ -390,7 +390,7 @@ const ME={
     {title:"Wheel-Leg",a:6.1,b:8,x:86,text:"Balance, control, simulation and AI."}],
   about:[
     {title:"Fred Mukuna",image:"ph-me.jpg",look:"me",text:"I’m a creative, developer and maker from Lusaka, Zambia. Find my code on GitHub under Fredmukuna."},
-    {title:"Robotics",image:"kit-front.jpg",look:"free",text:"Robots, a controller board and a coding app, made with the team at Plastal-Bot Builders."},
+    {title:"Robotics",image:"robocore-full.webp",look:"free",text:"Robots, a controller board and a coding app, made with the team at Plastal-Bot Builders."},
     {title:"Code in the sky",look:"sky2",text:"A drone light show, drawn with code. Change the word and the drones will write it."},
     {title:"Space and Earth",art:11,look:"orbit",text:"A rocket going round the Earth, showing the exact place below it. Drag the Earth to turn it."}]
 };
@@ -452,7 +452,7 @@ $('#bar2').innerHTML=C.map((c,i)=>`<button data-c="${i}" aria-label="${esc(c.tit
 const sites=P.map((p,i)=>[p,i]).filter(x=>x[0].site);
 $('#sites').innerHTML=sites.map(([p,i])=>`<article class="site"><div style="background:${esc(p.site)};--fg:${p.dark?'#0d1420':'#fff'};--on:${p.dark?'#fff':'#0d1420'};color:var(--fg)"><div><span class="m">${esc(p.kind)}</span><h3 style="margin-top:14px">${esc(p.title)}</h3><p>${esc(p.text)}</p><small>${esc(p.part)}<br>${esc(p.with)}</small><nav aria-label="${esc(p.title)} links"><a class="pill" href="${esc(p.url)}" target="_blank" rel="noopener">Open the site</a>${p.repo?`<a class="pill" href="${esc(p.repo)}" target="_blank" rel="noopener">Code</a>`:''}</nav></div><div class="wrap"><a class="win" href="${esc(p.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${esc(p.image)}" alt="" loading="lazy"></a></div></div></article>`).join('');
 $('#about').innerHTML=ME.about.map(a=>`<article class="ab ${a.look||''}" data-lit><canvas width="600" height="720"></canvas><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></article>`).join('');
-$$('.ab canvas').forEach((c,i)=>{if(!/orbit|sky2/.test(ME.about[i].look))pic(c,ME.about[i],2)});
+$$('.ab canvas').forEach((c,i)=>{if(ME.about[i].look=='free'){c.width=1500;c.height=889}if(!/orbit|sky2/.test(ME.about[i].look))pic(c,ME.about[i],2)});
 $$('[data-fill]').forEach(e=>e.innerHTML=e.textContent.trim().split(/\s+/).map(w=>`<span>${esc(w)}</span>`).join(' '));
 $$('.quote h2 span').forEach(s=>s.style.opacity=.13);
 
