@@ -308,16 +308,20 @@ section{position:relative;padding-inline:var(--pad)}
 .end h2{font-size:clamp(42px,7vw,130px);text-transform:uppercase;line-height:.95}
 .end .pill{margin-top:34px;min-height:56px;padding-inline:34px;font-size:16px}
 .end p{margin-top:18px}
-.foot{background:var(--ink);color:#000}
-.foot div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-left:var(--pad);border-bottom:1px solid #d9d8d4;min-height:52px}
-.foot nav{display:flex;flex-wrap:wrap}.foot nav a{padding:16px 22px;border-left:1px solid #d9d8d4;transition:.3s}.foot nav a:hover{background:#000;color:var(--ink)}
+.foot{background:linear-gradient(#0000,#000 90%);color:var(--ink)}
+.foot div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 32px;padding:26px var(--pad) 22px}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 30px}.foot nav a{position:relative;padding:12px 0;color:#c9c8c3;transition:color .3s}
+.foot nav a::before{content:"";display:inline-block;width:5px;height:5px;margin-right:10px;vertical-align:.12em;border-radius:50%;background:var(--ink);transition:.3s}
+.foot nav a::after{content:"";position:absolute;left:15px;right:0;bottom:9px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 0;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.foot nav a:hover,.foot nav a:focus-visible{color:var(--ink)}.foot nav a:hover::before{background:#3fb874;box-shadow:0 0 14px 4px #3fb87488}.foot nav a:hover::after{transform:none}
+.side{transition:opacity .5s}.atend .side{opacity:0;pointer-events:none}
 .foot #car{display:block;width:100%;height:clamp(340px,44vw,720px);background:#000;cursor:pointer;touch-action:manipulation}
-@media(max-width:600px){.foot nav a{padding-inline:14px}.foot nav a:first-child{border:0;padding-left:0}}
+@media(max-width:600px){.foot div{padding-block:22px 14px}.foot nav{gap:0 22px}}
 </style>
 <section class="end" id="contact"><h2>Let’s make<br>something<br>together</h2>
   <span id="act"></span><p class="m" id="mail"></p></section>
 </main>
-<footer class="foot"><div class="m"><span>Find me on</span><nav id="soc" aria-label="Social links"></nav></div><div class="m"><span>© 2026 <span data-name>Fred Mukuna</span></span></div><canvas id="car" role="img" aria-label="Fred Mukuna’s smiling face, made of dots, turns into a car on the moon and then into a drone, with rockets and spaceships behind"></canvas></footer>
+<footer class="foot"><div class="m"><span>© 2026 <span data-name>Fred Mukuna</span></span><nav id="soc" aria-label="Find me on"></nav></div><canvas id="car" role="img" aria-label="Fred Mukuna’s smiling face, made of dots, turns into a car on the moon and then into a drone, with rockets and spaceships behind"></canvas></footer>
 
 <dialog id="film" aria-label="Showreel"><button class="pill x">Close</button><div style="height:100%" id="filmbox"></div></dialog>
 <style>
@@ -507,6 +511,7 @@ function reel(){const H=innerHeight,r=pin.getBoundingClientRect(),open=$('#film'
 
 if($('#copy'))$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(ME.email);b.textContent='Email copied'}catch{b.textContent='Select it below'}setTimeout(()=>b.textContent='Copy my email',2200)};
 
+new IntersectionObserver(v=>document.body.classList.toggle('atend',v[0].isIntersecting),{rootMargin:'0px 0px -35% 0px'}).observe($('.foot'));
 /* ---------- particles ---------- */
 const cv=$('#gl'),gl=cv.getContext('webgl',{alpha:true,antialias:true});
 const N=innerWidth<800?13000:30000,TAU=Math.PI*2,ga=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random()),R=Math.random;
