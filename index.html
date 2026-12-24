@@ -160,13 +160,13 @@ section{position:relative;padding-inline:var(--pad)}
 <section class="real" aria-label="Photos of the real board"><div data-lit><h2>Our own V2 board</h2><p>The RoboCore V2, designed in Zambia by Plastal-Bot Builders. An ESP32-S3 brain with Wi-Fi and Bluetooth, two motors, four servos and a motion sensor, on a board that fits in one hand.</p></div><figure class="ph"><div><img src="ph-front.jpg" alt="The front of the green RoboCore V2 board held in a hand" loading="lazy"></div><figcaption>The front: ESP32-S3, buttons and ports</figcaption></figure><figure class="ph"><div><img src="ph-back.jpg" alt="The back of the board, printed with RoboCore Zambia and Designed in Zambia 2026" loading="lazy"></div><figcaption>The back: designed in Zambia, 2026</figcaption></figure></section>
 
 <style>
-.film{padding:0;height:780vh}
+.film{padding:0;height:560vh}
 .pin{position:sticky;top:0;height:100vh;height:100svh;background:#000;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .shot{position:relative;width:min(100%,calc((100svh - 96px)*16/9));aspect-ratio:16/9;margin:0 auto 84px;-webkit-mask:linear-gradient(90deg,#0000,#000 3% 97%,#0000);mask:linear-gradient(90deg,#0000,#000 3% 97%,#0000)}
 .shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot video{opacity:0}.shot video.ok{opacity:1}
 .say2{display:none}
-.bar2{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-top:1px solid var(--line);background:#000}
+.bar2{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line);background:#000}
 .bar2 button{height:76px;padding:0 10px 0 16px;text-align:left;font-size:14px;line-height:1.2;font-weight:600;border-left:1px solid var(--line);position:relative;color:#8b8a87;transition:color .3s,background .3s}
 .bar2 button:first-child{border:0}.bar2 button:hover{background:#1b1b1a;color:var(--ink)}.bar2 button.on{color:var(--ink)}.bar2 :focus-visible{outline-offset:-4px}
 .bar2 i{position:absolute;left:0;right:0;top:-1px;height:4px;background:#e5322d;transform-origin:left;transform:scaleX(0)}
@@ -179,7 +179,7 @@ section{position:relative;padding-inline:var(--pad)}
 .bar2 button{height:44px;font-size:0;padding:0}.load{bottom:122px;right:auto;left:var(--pad)}}
 </style>
 <section class="film" id="robot" aria-label="The Wheel-Leg film, part by part"><div class="pin">
-  <div class="shot"><img id="still" src="part0.jpg" alt=""><video id="wl" muted playsinline preload="none" aria-label="Wheel-Leg computer simulation"></video></div>
+  <div class="shot"><img id="still" src="film0.jpg" alt=""><video id="wl" muted playsinline preload="none" aria-label="Wheel-Leg computer simulation"></video></div>
   <div class="say2"><h3 id="ft"></h3><p id="fx"></p></div><button class="pill full" id="full">Full film with sound</button><p class="load m" id="load"></p><div class="bar2" id="bar2"></div></div></section>
 
 <section class="bench" id="bench"><h2 data-lit>On the<br>bench</h2><figure class="ph"><div><img src="ph-fit.jpg" alt="Hands fitting a 3D-printed robot leg beside a notebook, screws and a laptop showing the robot model" loading="lazy"></div><figcaption>Fitting printed parts, with the model open beside them</figcaption></figure><figure class="ph"><div><img src="ph-body.jpg" alt="A hand holding the white and black Wheel-Leg body with its board and wires on top" loading="lazy"></div><figcaption>The Wheel-Leg body, wired up</figcaption></figure><figure class="ph"><div><img src="ph-talk.jpg" alt="Fred Mukuna explaining something with a small circuit board in his hand" loading="lazy"></div><figcaption>Explaining the board</figcaption></figure><figure class="ph"><div><img src="ph-visit.jpg" alt="Fred Mukuna talking to a visitor across a table of robots and circuit boards" loading="lazy"></div><figcaption>Showing the robots to a visitor</figcaption></figure></section>
@@ -382,17 +382,15 @@ const ME={
     {title:"Mwiluxe",kind:"Booking website",image:"site-mwiluxe.jpg",site:"#70384e",part:"Design and code",with:"JavaScript, Supabase",url:"https://mwiluxestudio.vercel.app",text:"Online booking for a lash studio in Lusaka: treatments, free times this week and a confirmation on WhatsApp."},
     {title:"Plastal-Bot Builders",kind:"Team website",image:"site-plastal.jpg",site:"#cf7a2b",dark:1,part:"Team website",with:"React, Tailwind CSS",url:"https://www.plastalbotbuilders.com",repo:"https://github.com/Plastal-Bot-Builders/website",text:"The home of the Lusaka robotics team behind RoboCore, with its programmes, news and robots."},
     {title:"RoboCore",kind:"Robot kit",image:"board.jpg",part:"Team project",with:"ESP32-S3, 3D printing",url:"https://www.plastalbotbuilders.com/robocore",repo:"https://github.com/Plastal-Bot-Builders/RoboCoreDocumentation",text:"A classroom robot designed and built in Zambia by Plastal-Bot Builders: a controller board, a 3D-printed robot with a lift and gripper, and an app to code it."},
-    {title:"Wheel-Leg",kind:"Balancing robot",image:"wheel-leg.jpg",film:1,part:"Team project",with:"Control, simulation, AI",url:"https://plastal-bot-builders.github.io/RoboCoreDocumentation/wheel-leg/",go:"Try the simulator",repo:"https://github.com/Fredmukuna/Fredmukuna/blob/main/wheel-leg-robot.md",text:"A small 3D-printed robot that balances on two wheels and catches itself when it is pushed. In simulation, a small neural network learns to keep it standing."}],
+    {title:"Wheel-Leg",kind:"Balancing robot",image:"wheel-leg-front.jpg",film:1,part:"Team project",with:"Control, simulation, AI",url:"https://plastal-bot-builders.github.io/RoboCoreDocumentation/wheel-leg/",go:"Try the simulator",repo:"https://github.com/Fredmukuna/Fredmukuna/blob/main/wheel-leg-robot.md",text:"A small 3D-printed robot that balances on two wheels and catches itself when it is pushed. In simulation, a small neural network learns to keep it standing."}],
   // the film, part by part: start and end in seconds, and which side a phone shows (0 to 100)
   film:[
-    {title:"3D-print it",a:0,b:7,x:90,text:"Learn advanced robotics on a robot you can 3D-print."},
-    {title:"Balance",a:7,b:14.6,x:78,text:"Two wheels always want to fall over. The motors must keep catching it."},
-    {title:"Feedback control",a:14.6,b:25,x:92,text:"100 times a second, it measures its tilt and corrects it."},
-    {title:"Tune it yourself",a:25,b:32.6,x:75,text:"Change how strongly it reacts, then give it a push."},
-    {title:"Simulation",a:32.6,b:43.4,x:76,text:"Test a move on the computer before the robot tries it."},
-    {title:"AI",a:43.4,b:55.4,x:66,text:"A small neural network learns to balance by trying. By try 1,149, 9 of 9 are standing."},
-    {title:"One small robot",a:55.4,b:60.6,x:86,text:"One small robot to learn it all on."},
-    {title:"Wheel-Leg",a:60.6,b:65.3,x:86,text:"Balance, control, simulation and AI."}],
+    {title:"3D-print it",a:0,b:2.7,x:90,text:"Learn advanced robotics on a robot you can 3D-print."},
+    {title:"Balance",a:2.7,b:5,x:78,text:"Two wheels always want to fall over. The motors must keep catching it."},
+    {title:"Feedback control",a:5,b:7.3,x:92,text:"100 times a second, it measures its tilt and corrects it."},
+    {title:"Simulation",a:7.3,b:9.9,x:76,text:"Test a move on the computer before the robot tries it."},
+    {title:"AI",a:9.9,b:12,x:66,text:"A small neural network learns to balance by trying. By try 1,149, 9 of 9 are standing."},
+    {title:"Wheel-Leg",a:12,b:15,x:86,text:"Balance, control, simulation and AI."}],
   about:[
     {title:"Fred Mukuna",image:"ph-me.jpg",look:"me",text:"I’m a creative, developer and maker from Lusaka, Zambia. Find my code on GitHub under Fredmukuna."},
     {title:"Robotics",image:"kit-front.jpg",look:"free",text:"Robots, a controller board and a coding app, made with the team at Plastal-Bot Builders."},
@@ -488,14 +486,14 @@ $$('dialog').forEach(d=>{$('.x',d).onclick=()=>d.close();d.addEventListener('clo
 
 /* ---------- showreel ---------- */
 const wl=$('#wl'),pin=$('.film'),fills2=$$('#bar2 i');let src='',part=-1,asked=0;
-const FILE=innerWidth*Math.min(2,devicePixelRatio||1)<1400||navigator.connection?.saveData?'wheel-leg-720.mp4':'wheel-leg.mp4';
+const FILE=innerWidth*Math.min(2,devicePixelRatio||1)<1400||navigator.connection?.saveData?'film15-720.mp4':'film15.mp4';
 function playFilm(el){wl.pause();$('#filmbox').innerHTML=`<video src="${src||FILE}" autoplay controls playsinline style="object-fit:contain;background:#000"></video>`;grow($('#film'),el);$('#filmbox video').play().catch(()=>{})}
 $('#full').onclick=()=>playFilm($('.shot'));
 /* load the film once, whole, so jumping between parts is instant */
 async function getFilm(){if(asked)return;asked=1;try{const q=await fetch(FILE);if(!q.ok)throw 0;const rd=q.body.getReader(),bits=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;bits.push(value);n+=value.length;$('#load').textContent='Loading film, '+(n/1e6).toFixed(1)+' MB'}src=URL.createObjectURL(new Blob(bits,{type:'video/mp4'}))}catch{src=FILE}
   $('#load').textContent='';wl.src=src;wl.preload='auto';wl.addEventListener('loadedmetadata',()=>{const p=part;part=-1;setPart(Math.max(0,p))},{once:true});wl.load()}
 wl.addEventListener('seeked',()=>wl.classList.add('ok'));
-function setPart(i){if(i==part)return;part=i;const c=C[i];$('#still').src=`part${i}.jpg`;$('#ft').textContent=c.title;$('#fx').textContent=c.text;for(const e of[wl,$('#still')])e.style.objectPosition=c.x+'% 50%';
+function setPart(i){if(i==part)return;part=i;const c=C[i];$('#still').src=`film${i}.jpg`;$('#ft').textContent=c.title;$('#fx').textContent=c.text;for(const e of[wl,$('#still')])e.style.objectPosition=c.x+'% 50%';
   $$('#bar2 button').forEach((b,j)=>{b.classList.toggle('on',j==i);b.setAttribute('aria-current',j==i)});if(wl.readyState){wl.currentTime=c.a+.02}}
 function toPart(i){const t=pin.getBoundingClientRect().top+scrollY,d=pin.offsetHeight-innerHeight;scrollTo({top:t+d*(i+.5)/C.length,behavior:calm||Math.abs(t-scrollY)>innerHeight*4?'auto':'smooth'})}
 setPart(0);
