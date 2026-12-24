@@ -2,7 +2,7 @@
 
 My portfolio website: websites, apps and robots, made in Lusaka, Zambia.
 
-Live at https://fredmukuna.github.io/profredmukuna/
+Live at https://fredmukuna.github.io/
 
 It is one HTML page with plain CSS and JavaScript. There is nothing to install or build.
 
