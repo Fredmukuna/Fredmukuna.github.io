@@ -16,6 +16,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Fred Mukuna">
+<link rel="preconnect" href="https://eyawanfcebfdwvdcqwtd.supabase.co" crossorigin>
 <link rel="canonical" href="https://fredmukuna.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/jpeg" href="fred.jpg">
@@ -42,6 +43,22 @@ main,.foot{position:relative;z-index:1}
 .pin,.foot{opacity:.999}
 section{position:relative;padding-inline:var(--pad)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.off:not(#x){height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;visibility:hidden}
+.more{padding:0 var(--pad) clamp(50px,9vh,110px);background:#000}.more p{font-size:var(--lead);line-height:1.2;max-width:28em;margin:0 0 .8em;white-space:pre-line}
+.real .ph:nth-of-type(2n+3){grid-column:5/9}.real .ph:nth-of-type(2n+4){grid-column:9/13;margin-bottom:14vh}
+@media(max-width:800px){.real .ph:nth-of-type(2n+3){grid-column:1/7}.real .ph:nth-of-type(2n+4){grid-column:7/13;margin-bottom:6vh}}
+.nr .act{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:4px}.nr .act button{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 var(--label)/1 var(--mo);text-transform:uppercase}.nr .act svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}.nr .liked{color:#ff6a5e}.nr .liked svg{fill:currentColor;transform:scale(1.12)}
+.nr .who{margin:0;font-size:15px;line-height:1.35;color:#c4c3bf;max-width:26em}.who b{font-weight:600;color:var(--ink)}.nr figure:has(.act){--h:44svh}.nr figure:has(.act):nth-of-type(3n+2){--h:42svh}.nr figure:has(.act):nth-of-type(3n+1){--h:47svh}
+#talk,#hi{border:0;padding:0;color:var(--ink);background:#0b0b0a;box-shadow:0 0 0 1px #3a3a38}#talk::backdrop,#hi::backdrop{background:#000b}
+#talk{inset:0 0 0 auto;margin:0 0 0 auto;width:min(460px,100vw);height:100vh;height:100dvh;max-width:none;max-height:none;overflow:auto}#talk[open]{animation:tin .45s cubic-bezier(.16,1,.3,1)}@keyframes tin{from{transform:translateX(60px);opacity:0}}
+.tk{box-sizing:border-box;min-height:100%;padding:0 22px 30px;display:flex;flex-direction:column;gap:18px}.tk header{position:sticky;top:0;z-index:2;background:#0b0b0a;margin:0 -22px;padding:16px 22px;display:flex;justify-content:space-between;align-items:center}.tk h2,#hi h2{font-size:26px;font-weight:600;line-height:1.1;margin:0}.tk>img,.tk>video{width:100%;height:220px;object-fit:cover;object-position:50% 25%}.tk p,#hi p{margin:0;font-size:17px;line-height:1.4;overflow-wrap:anywhere}
+.tk ul{margin:0;padding:0;display:grid;gap:16px;font-size:17px}.tk li{list-style:none;padding-left:16px;border-left:2px solid #2b2b2a}.tk li.wait{border-color:#ffd27a}.tk time{margin-left:6px;color:#a3a29e;font-size:14px}.tk small{display:block;color:#ffd27a;font-size:14px;line-height:1.35;margin-top:3px}
+.tk form,#hi form{display:grid;gap:14px}.tk form{margin-top:auto}#hi{width:min(420px,calc(100vw - 32px));border-radius:16px;margin:auto}#hi form{padding:26px}#hi form div{display:flex;flex-wrap:wrap;gap:10px}#talk label,#hi label{display:block;font-size:15px;font-weight:600}
+#talk input,#talk textarea,#hi input{box-sizing:border-box;display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 14px;border:1.5px solid #55544f;border-radius:10px;background:#000;color:inherit;font:400 17px/1.4 inherit;font-family:inherit}#talk textarea{min-height:92px;resize:vertical}#talk input:focus,#talk textarea:focus,#hi input:focus{border-color:#ffd27a;outline:0}
+#talk .trap{position:absolute;left:-9999px}.bad{color:#ff8b80;font-size:15px!important}.bad:empty{display:none}#talk button:disabled{opacity:.4}
+@media(prefers-reduced-motion:reduce){#talk[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -427,7 +444,7 @@ const ME={
     {title:"Space and Earth",art:11,look:"orbit",text:"A rocket going round the Earth, showing the exact place below it. Drag the Earth to turn it."}]
 };
 </script>
-<script>
+<script type="text/plain" id="main">
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -482,7 +499,7 @@ $('#rail').innerHTML=ME.fields.map((c,i)=>card(c,i)).join('')+ME.fields.map((c,i
 
 const sites=P.map((p,i)=>[p,i]).filter(x=>x[0].site);
 $('#sites').innerHTML=sites.map(([p,i])=>`<article class="site"><div style="background:${esc(p.site)};--fg:${p.dark?'#0d1420':'#fff'};--on:${p.dark?'#fff':'#0d1420'};color:var(--fg)"><div><span class="m">${esc(p.kind)}</span><h3 style="margin-top:14px">${esc(p.title)}</h3><p>${esc(p.text)}</p><small>${esc(p.part)}<br>${esc(p.with)}</small><nav aria-label="${esc(p.title)} links"><a class="pill" href="${esc(p.url)}" target="_blank" rel="noopener">Open the site</a>${p.repo?`<a class="pill" href="${esc(p.repo)}" target="_blank" rel="noopener">Code</a>`:''}</nav></div><div class="wrap"><a class="win" href="${esc(p.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${esc(p.image)}" alt="" loading="lazy"></a></div></div></article>`).join('');
-$('#about').innerHTML=ME.about.map(a=>a.look=='notes'?`<article class="ab notes" id="notes"><div class="np"><b aria-hidden="true">My notes</b><div class="nr"><header><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></header>${ME.notes.map(([f,w,t,d])=>`<figure style="--a:${w}"><img src="${f}" alt="${esc(t)}" loading="lazy"><figcaption>${esc(t)}${d?`<small>${esc(d)}</small>`:''}</figcaption></figure>`).join('')}</div></div></article>`:`<article class="ab ${a.look||''}" data-lit><canvas width="600" height="720"></canvas><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></article>`).join('');
+$('#about').innerHTML=ME.about.map(a=>a.look=='notes'?`<article class="ab notes" id="notes"><div class="np"><b aria-hidden="true">My notes</b><div class="nr"><header><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></header>${(window.noteList&&noteList())??ME.notes.map(([f,w,t,d])=>`<figure style="--a:${w}"><img src="${f}" alt="${esc(t)}" loading="lazy"><figcaption>${esc(t)}${d?`<small>${esc(d)}</small>`:''}</figcaption></figure>`).join('')}</div></div></article>`:`<article class="ab ${a.look||''}" data-lit><canvas width="600" height="720"></canvas><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></article>`).join('');
 $$('.ab').forEach((e,i)=>{const c=$('canvas',e);if(!c)return;if(ME.about[i].look=='free'){c.width=1500;c.height=889}if(!/orbit/.test(ME.about[i].look))pic(c,ME.about[i],2)});
 $$('[data-fill]').forEach(e=>e.innerHTML=e.textContent.trim().split(/\s+/).map(w=>`<span>${esc(w)}</span>`).join(' '));
 $$('.quote h2 span').forEach(s=>s.style.opacity=.13);
@@ -514,7 +531,7 @@ $$('dialog').forEach(d=>{$('.x',d).onclick=()=>d.close();d.addEventListener('clo
 
 /* ---------- showreel ---------- */
 const wl=$('#wl'),pin=$('.film');let src='',part=-1,asked=0;
-const FILE=innerWidth*Math.min(2,devicePixelRatio||1)<1400||navigator.connection?.saveData?'film60-720.mp4':'film60.mp4';
+const FILE=window.FILM||(innerWidth*Math.min(2,devicePixelRatio||1)<1400||navigator.connection?.saveData?'film60-720.mp4':'film60.mp4');
 function playFilm(el){wl.pause();$('#filmbox').innerHTML=`<video src="${src||FILE}" autoplay controls playsinline style="object-fit:contain;background:#000"></video>`;grow($('#film'),el);$('#filmbox video').play().catch(()=>{})}
 $('#full').onclick=()=>playFilm($('.shot'));
 /* the film streams: it starts as soon as the first seconds have arrived, and stops loading ahead when nobody is near */
@@ -643,8 +660,8 @@ if(gl){
     K=[[0,'hero',hx,.42,hs,1],[H*.12,'hero',hx,.42,hs,1],[y('.strip')+H*.1,'cloud',.5,.5,S*.6,.45],
       [y('.intro')-H*.15,'swarm',nar?.6:.72,.3,S*.3,1],[y('.intro')+H*.45,'swarm',.27,.62,S*.34,1],[y('.real')-H*.2,'cloud',.5,.5,S*.6,.35],
       [fl-H*.2,'cloud',.5,.5,S*.6,.35],[y('.play')-H*.3,'cloud',.5,.5,S*.6,.3],[y('.play')+h('.play')-H*.6,'cloud',.5,.5,S*.6,.3],
-      [y('.trip')-H*.3,'cloud',.5,.5,S*.45,.6],[y('.trip')+h('.trip')-H*1.7,'cloud',.5,.5,S*2.3,.8],...[[-.02,.95],[.09,.95],[.2,.6],[.34,.6],[.44,.95],[.56,.95],[.67,.6],[.79,.6],[.9,.95],[1,1.05]].map(([t,z])=>[y('.fly')+t*(h('.fly')-H),'flight',.5,.5,S*z,1]),[y('.gen')+H*.2,'cloud',.5,.5,S*.6,.35],[q-H*1.3,'cloud',.5,.5,S*.6,.35],[q-H*.55,'planet',.5,qh,S*.5,.6],[q+h('.quote')*.55-H*.4,'planet',.5,qh,S*.5,.6],[y('.about')+H*.1,'cloud',.5,.5,S*.6,.4],[y('.about')+h('.about')*.55,'cloud',.5,.5,S*.6,.3],
-      [en-H*.25,'horizon',.5,hz,Math.max(W*.5,460),1],[en+H*3,'horizon',.5,hz,Math.max(W*.5,460),1]]
+      [y('.trip')-H*.3,'cloud',.5,.5,S*.45,.6],[y('.trip')+h('.trip')-H*1.7,'cloud',.5,.5,S*2.3,.8],...($('.fly.off')?[]:[[-.02,.95],[.09,.95],[.2,.6],[.34,.6],[.44,.95],[.56,.95],[.67,.6],[.79,.6],[.9,.95],[1,1.05]]).map(([t,z])=>[y('.fly')+t*(h('.fly')-H),'flight',.5,.5,S*z,1]),[y('.gen')+H*.2,'cloud',.5,.5,S*.6,.35],[q-H*1.3,'cloud',.5,.5,S*.6,.35],[q-H*.55,'planet',.5,qh,S*.5,.6],[q+h('.quote')*.55-H*.4,'planet',.5,qh,S*.5,.6],[y('.about')+H*.1,'cloud',.5,.5,S*.6,.4],[y('.about')+h('.about')*.55,'cloud',.5,.5,S*.6,.3],
+      [en-H*.25,'horizon',.5,hz,Math.max(W*.5,460),1],[en+H*3,'horizon',.5,hz,Math.max(W*.5,460),1]];K.forEach((k,i)=>{if(i&&k[0]<=K[i-1][0])k[0]=K[i-1][0]+1})
   };
   const rot=(x,y,z)=>{const a=Math.cos(x),b=Math.sin(x),c=Math.cos(y),d=Math.sin(y),e=Math.cos(z),f=Math.sin(z);return[c*e,a*f+b*d*e,b*f-a*d*e,-c*f,a*e-b*d*f,b*e+a*d*f,d,-b*c,a*c]};
   const mul=(a,b)=>a.map((_,i)=>{const c=(i/3|0)*3,q=i%3;return a[q]*b[c]+a[q+3]*b[c+1]+a[q+6]*b[c+2]});
@@ -781,7 +798,7 @@ function paint(t,dt){if(hold===null){push=clamp(push*.93,-.035,.035);rot+=dt*.07
  /* Lusaka */spin(glob(ME.lon,ME.lat),see);const dl=Math.acos(clamp(Math.sin(la*D2)*Math.sin(ME.lat*D2)+Math.cos(la*D2)*Math.cos(ME.lat*D2)*Math.cos((lo-ME.lon)*D2),-1,1))/D2,near=dl<15;if(V[2]>.06){const lx=V[0],ly=V[1],pu=(t*.8)%1;g.fillStyle='#e5322d';g.globalAlpha=1;g.beginPath();g.arc(lx,ly,s*2.7,0,TAU);g.fill();for(let i=0;i<34;i++){const a=i/34*TAU;g.globalAlpha=1-pu;dot(lx+Math.cos(a)*(5+pu*17),ly+Math.sin(a)*(5+pu*17),s)}if(!near)label(lx,ly+4,ME.place.split(',')[0],w<700?'':HOME,Math.min(1,V[2]*3))}
  ring(true);flame(true);if(front)rocket();see(...P0);if(!hid)label(rx,ry+(ry<Y0?-1:1)*Rr*.3,coord(la,'N','S')+', '+coord(lo,'E','W'),near?'Passing near '+ME.place.split(',')[0]:isLand(lo,la)?'Over land':'Over the ocean',1,Rr*.16);g.globalAlpha=1}
 if(calm){rot=-ME.lon*D2+.3;th=-.6;for(let i=0;i<40;i++)track.push([0,0]);track=[];paint(1,0)}else new IntersectionObserver(v=>{const n=v[0].isIntersecting;if(n&&!on){on=true;last=performance.now();const f=q=>{if(!on)return;paint(q/1000,Math.min(.05,Math.max(0,q-last)/1000));last=q;requestAnimationFrame(f)};requestAnimationFrame(f)}else if(!n)on=false},{rootMargin:'10%'}).observe(c)}
-const photos=$$('.ph,.ab.me').map(e=>[e,$('img',e)]);if(calm)photos.forEach(p=>p[0].classList.add('on'));
+const photos=$$('.ph,.ab.me').map(e=>[e,$('img,video',e)]);if(calm)photos.forEach(p=>p[0].classList.add('on'));
 const stack=$$('.site').map(e=>[e,e.firstElementChild,$('.win',e)]);let last=-1;
 function scroll(){const s=scrollY,H=innerHeight;if(s==last)return;last=s;const max=document.documentElement.scrollHeight-H;
   document.body.classList.toggle('past',s>H*.4);
@@ -819,6 +836,7 @@ let pt=performance.now();(function loop(n){const dt=Math.min(.05,Math.max(0,(n-p
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:calm?'auto':'smooth'})}));
 }
 </script>
-<script src="footer.js?v=15"></script>
+<script>window.SB={url:"https://eyawanfcebfdwvdcqwtd.supabase.co",key:"sb_publishable_Lier3p0gN4PywkqOWAwR1w_7n5Nqhmx"}</script>
+<script src="edit.js?v=20"></script>
 </body>
 </html>
