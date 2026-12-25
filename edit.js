@@ -62,7 +62,7 @@ function after(S){for(const s of SPEC)if(s.late&&S[s.id]){if(S[s.id].off)off(s);
  if(videos||$('.nr video')){/* give videos the same size rules as photos */for(const sh of document.styleSheets){let R;try{R=sh.cssRules}catch{continue}const go=(o,l)=>{for(let i=l.length-1;i>=0;i--){const r=l[i];if(r.cssRules&&r.media)go(r,r.cssRules);else if(r.selectorText&&/(figure|\.ph|\.tp|\.reel6|\.nr|\.won)[^,]* img/.test(r.selectorText))o.insertRule(r.cssText.replace(r.selectorText,r.selectorText.replace(/ img/g,' video')),i+1)}};go(sh,R)}
   const io=new IntersectionObserver(v=>v.forEach(x=>x.isIntersecting?x.target.play().catch(()=>{}):x.target.pause()),{rootMargin:'20%'});$$('figure video').forEach(v=>io.observe(v))}}
 /* ---------- notes, likes and comments ---------- */
-let NOTES=null,me='',you='';try{me=localStorage.fredVisitor||(localStorage.fredVisitor=crypto.randomUUID());you=localStorage.fredName||''}catch{me=crypto.randomUUID()}
+let NOTES=null,me=window.VISITOR||'',you='';try{me=localStorage.fredVisitor||(localStorage.fredVisitor=crypto.randomUUID());you=localStorage.fredName||''}catch{me=crypto.randomUUID()}
 const ask=(fn,b,ms=9000)=>{const c=new AbortController,t=setTimeout(()=>c.abort(),ms);return fetch(SB.url+'/rest/v1/rpc/'+fn,{method:'POST',signal:c.signal,headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(async r=>{const j=await r.json();if(!r.ok)throw j;return j}).finally(()=>clearTimeout(t))};
 const day=d=>d?new Date(d+(d.length==10?'T12:00':'')).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
 const heart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.6 2.5 12 2.5 8.6 2.5 5.8 4.7 4 7 4c2 0 3.8 1.1 5 3 1.200-1.900 3-3 5-3 2.300 0 4.500 1.800 4.500 4.600 0 3.400-2.500 7-9.500 11.900z"/></svg>',bub='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.500h16v11.500H11l-5 4v-4H4z"/></svg>';
@@ -84,7 +84,7 @@ let begun=0;function begin(d,save){if(begun)return;begun=1;let S={};if(d){NOTES=
  document.body.append(Object.assign(document.createElement('script'),{textContent:$('#main').textContent}));after(S);if(NOTES)social();const f=document.createElement('script');f.src='footer.js?v=20';document.body.append(f)}
 if(window.HOLD)return;
 let old=null;try{old=JSON.parse(localStorage.fredSite||'null')}catch{}
-const go=window.SB?ask('get_site',{p_visitor:me},6000):Promise.reject();
+const go=window.EARLY||(window.SB?ask('get_site',{p_visitor:me},6000):Promise.reject());
 go.then(d=>{try{localStorage.fredSite=JSON.stringify(d)}catch{}begin(d)}).catch(()=>begin(old));
-setTimeout(()=>begin(old),3500);
+setTimeout(()=>begin(old),old?1500:3000);
 })();
