@@ -57,8 +57,6 @@ section{position:relative;padding-inline:var(--pad)}
 .side ol{transition:opacity .4s,transform .4s}
 .side a{display:block;text-align:right;padding:5px 0;color:#8b8a87;transition:color .3s}
 .side a:hover,.side a.on{color:var(--ink)}
-.side i{width:1px;background:#444;position:relative}
-.side i b{position:absolute;inset:0;background:var(--ink);transform-origin:top;transform:scaleY(0)}
 .past .side:not(:hover):not(:focus-within) ol{opacity:0;transform:translateX(12px)}
 @media(max-width:800px){.side{display:none}}
 </style>
@@ -69,7 +67,7 @@ section{position:relative;padding-inline:var(--pad)}
 </header>
 <nav class="side m" aria-label="Sections"><ol>
   <li><a href="#home">Home</a></li><li><a href="#robot">Robot</a></li><li><a href="#sites">Websites</a></li><li><a href="#skills">Skills</a></li><li><a href="#trip">Journey</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
-</ol><i aria-hidden="true"><b id="bar"></b></i></nav>
+</ol></nav>
 
 <main>
 <style>
@@ -159,27 +157,23 @@ section{position:relative;padding-inline:var(--pad)}
 <section class="real" aria-label="Photos of the real board"><div data-lit><h2>Our own V2 board</h2><p>The RoboCore V2, designed in Zambia by Plastal-Bot Builders. An ESP32-S3 brain with Wi-Fi and Bluetooth, two motors, four servos and a motion sensor, on a board that fits in one hand.</p></div><figure class="ph"><div><img src="ph-front.jpg" alt="The front of the green RoboCore V2 board held in a hand" loading="lazy"></div><figcaption>The front: ESP32-S3, buttons and ports</figcaption></figure><figure class="ph"><div><img src="ph-back.jpg" alt="The back of the board, printed with RoboCore Zambia and Designed in Zambia 2026" loading="lazy"></div><figcaption>The back: designed in Zambia, 2026</figcaption></figure></section>
 
 <style>
-.film{padding:0;height:300vh}
+.film{padding:0;height:100vh;height:100svh}
 .pin{position:sticky;top:0;height:100vh;height:100svh;background:#000;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.shot{position:relative;width:min(100%,calc((100svh - 96px)*16/9));aspect-ratio:16/9;margin:0 auto 84px;-webkit-mask:linear-gradient(90deg,#0000,#000 3% 97%,#0000);mask:linear-gradient(90deg,#0000,#000 3% 97%,#0000)}
+.shot{position:relative;width:min(100%,calc((100svh - 96px)*16/9));aspect-ratio:16/9;margin:0 auto;-webkit-mask:linear-gradient(90deg,#0000,#000 3% 97%,#0000);mask:linear-gradient(90deg,#0000,#000 3% 97%,#0000)}
 .shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot video{opacity:0}.shot video.ok{opacity:1}
 .say2{display:none}
-.bar2{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:#000}
-.bar2 button{height:76px;padding:0 10px 0 16px;text-align:left;font-size:14px;line-height:1.2;font-weight:600;border-left:1px solid var(--line);position:relative;color:#8b8a87;transition:color .3s,background .3s}
-.bar2 button:first-child{border:0}.bar2 button:hover{background:#1b1b1a;color:var(--ink)}.bar2 button.on{color:var(--ink)}.bar2 :focus-visible{outline-offset:-4px}
-.bar2 i{position:absolute;left:0;right:0;top:-1px;height:4px;background:#e5322d;transform-origin:left;transform:scaleX(0)}
-.load{position:absolute;right:calc(var(--pad) + 34px);bottom:154px;font-variant-numeric:tabular-nums}
-.film .load:empty{display:none}.full{position:absolute;right:calc(var(--pad) + 34px);bottom:104px;min-height:40px;background:#000;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-@media(max-width:800px){.full{right:auto;left:var(--pad);bottom:72px}}
-.onsite .veil{opacity:0}.lit2 .logo{color:#0d1420}.lit2 .side i{background:#0d142055}.lit2 .side i b{background:#0d1420}.lit2 .side a,.lit2 .side a:hover,.lit2 .side a.on{color:#0d1420}.veil{transition:opacity .3s}.logo{transition:color .3s}
+.load{position:absolute;right:var(--pad);bottom:88px;font-variant-numeric:tabular-nums}
+.film .load:empty{display:none}.full{position:absolute;right:var(--pad);bottom:36px;min-height:40px;background:#000;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+@media(max-width:800px){.full{right:auto;left:var(--pad);bottom:44px}}
+.onsite .veil{opacity:0}.lit2 .logo{color:#0d1420}.lit2 .side a,.lit2 .side a:hover,.lit2 .side a.on{color:#0d1420}.veil{transition:opacity .3s}.logo{transition:color .3s}
 @media(max-width:800px){.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(#000 18%,#0000 26%)}.shot{width:100%;aspect-ratio:auto;height:60svh;margin:0;-webkit-mask:linear-gradient(#000 88%,#0000);mask:linear-gradient(#000 88%,#0000)}.pin{justify-content:flex-start}
 .say2{display:block;padding:8px var(--pad)}.say2 h3{font-size:38px}.say2 p{margin-top:10px;font-size:18px;line-height:1.35}
-.bar2 button{height:44px;font-size:0;padding:0}.load{bottom:122px;right:auto;left:var(--pad)}}
+.load{bottom:100px;right:auto;left:var(--pad)}}
 </style>
-<section class="film" id="robot" aria-label="The Wheel-Leg film, part by part"><div class="pin">
+<section class="film" id="robot" aria-label="The Wheel-Leg film"><div class="pin">
   <div class="shot"><img id="still" src="clip0.jpg" alt=""><video id="wl" muted playsinline preload="none" aria-label="Wheel-Leg computer simulation"></video></div>
-  <div class="say2"><h3 id="ft"></h3><p id="fx"></p></div><button class="pill full" id="full">Full film with sound</button><p class="load m" id="load"></p><div class="bar2" id="bar2"></div></div></section>
+  <div class="say2"><h3 id="ft"></h3><p id="fx"></p></div><button class="pill full" id="full">Full film with sound</button><p class="load m" id="load"></p></div></section>
 
 <section class="bench" id="bench"><h2 data-lit>On the<br>bench</h2><figure class="ph"><div><img src="ph-fit.jpg" alt="Hands fitting a 3D-printed robot leg beside a notebook, screws and a laptop showing the robot model" loading="lazy"></div><figcaption>Fitting printed parts, with the model open beside them</figcaption></figure><figure class="ph"><div><img src="ph-body.jpg" alt="A hand holding the white and black Wheel-Leg body with its board and wires on top" loading="lazy"></div><figcaption>The Wheel-Leg body, wired up</figcaption></figure><figure class="ph"><div><img src="ph-talk.jpg" alt="Fred Mukuna explaining something with a small circuit board in his hand" loading="lazy"></div><figcaption>Explaining the board</figcaption></figure><figure class="ph"><div><img src="ph-visit.jpg" alt="Fred Mukuna talking to a visitor across a table of robots and circuit boards" loading="lazy"></div><figcaption>Showing the robots to a visitor</figcaption></figure></section>
 
@@ -467,7 +461,6 @@ $('#soc').innerHTML=[['Wheel-Leg simulator',ME.simulator],...ME.socials].map(([n
 const tl=ME.tools.map(x=>`<span>${esc(x)}</span>`).join('');$('#tick').innerHTML=tl+tl+tl+tl;
 const card=(c,i,dup)=>`<div class="card" ${dup?'aria-hidden="true"':''}>${(c.photos||[]).map((q,k)=>`<img class="bw${k?"":" sh"}" src="${q[0]}" alt="" draggable="false" decoding="sync">`).join("")}<canvas class="real2${c.map?" flat":""}" width="700" height="900" data-f="${i}"></canvas><span class="cap"><h3>${esc(c.title)}</h3><span class="more"><span>${esc(c.photos?c.photos[0][1]:"How far is it from Lusaka? Tap for the next city")}</span></span></span></div>`;
 $('#rail').innerHTML=ME.fields.map((c,i)=>card(c,i)).join('')+ME.fields.map((c,i)=>card(c,i,1)).join('');
-$('#bar2').innerHTML=C.map((c,i)=>`<button data-c="${i}" aria-label="${esc(c.title)}">${esc(c.title)}<i></i></button>`).join('');
 
 const sites=P.map((p,i)=>[p,i]).filter(x=>x[0].site);
 $('#sites').innerHTML=sites.map(([p,i])=>`<article class="site"><div style="background:${esc(p.site)};--fg:${p.dark?'#0d1420':'#fff'};--on:${p.dark?'#fff':'#0d1420'};color:var(--fg)"><div><span class="m">${esc(p.kind)}</span><h3 style="margin-top:14px">${esc(p.title)}</h3><p>${esc(p.text)}</p><small>${esc(p.part)}<br>${esc(p.with)}</small><nav aria-label="${esc(p.title)} links"><a class="pill" href="${esc(p.url)}" target="_blank" rel="noopener">Open the site</a>${p.repo?`<a class="pill" href="${esc(p.repo)}" target="_blank" rel="noopener">Code</a>`:''}</nav></div><div class="wrap"><a class="win" href="${esc(p.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${esc(p.image)}" alt="" loading="lazy"></a></div></div></article>`).join('');
@@ -498,30 +491,27 @@ function strip(dt,now){if(now<rest)return;const half=rail.children[ME.fields.len
 
 /* ---------- project grid and case studies ---------- */
 function grow(d,el){const r=el.getBoundingClientRect(),W=innerWidth,H=innerHeight,z=v=>Math.max(0,v|0)+'px';d.style.setProperty('--o',[z(r.top),z(W-r.right),z(H-r.bottom),z(r.left)].join(' '));d.showModal();document.documentElement.style.overflow='hidden'}
-document.addEventListener('click',e=>{const q=e.target.closest('[data-c]');if(q)toPart(+q.dataset.c)});
+
 $$('dialog').forEach(d=>{$('.x',d).onclick=()=>d.close();d.addEventListener('close',()=>{document.documentElement.style.overflow='';if(d.id=='film')$('#filmbox').innerHTML=''})});
 
 /* ---------- showreel ---------- */
-const wl=$('#wl'),pin=$('.film'),fills2=$$('#bar2 i');let src='',part=-1,asked=0;
+const wl=$('#wl'),pin=$('.film');let src='',part=-1,asked=0;
 const FILE=innerWidth*Math.min(2,devicePixelRatio||1)<1400||navigator.connection?.saveData?'film8-720.mp4':'film8.mp4';
 function playFilm(el){wl.pause();$('#filmbox').innerHTML=`<video src="${src||FILE}" autoplay controls playsinline style="object-fit:contain;background:#000"></video>`;grow($('#film'),el);$('#filmbox video').play().catch(()=>{})}
 $('#full').onclick=()=>playFilm($('.shot'));
 /* load the film once, whole, so jumping between parts is instant */
 async function getFilm(){if(asked)return;asked=1;try{const q=await fetch(FILE);if(!q.ok)throw 0;const rd=q.body.getReader(),bits=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;bits.push(value);n+=value.length;$('#load').textContent='Loading film, '+(n/1e6).toFixed(1)+' MB'}src=URL.createObjectURL(new Blob(bits,{type:'video/mp4'}))}catch{src=FILE}
-  $('#load').textContent='';wl.src=src;wl.preload='auto';wl.addEventListener('loadedmetadata',()=>{const p=part;part=-1;setPart(Math.max(0,p))},{once:true});wl.load()}
-wl.addEventListener('seeked',()=>wl.classList.add('ok'));
-function setPart(i){if(i==part)return;part=i;const c=C[i];$('#still').src=`clip${i}.jpg`;$('#ft').textContent=c.title;$('#fx').textContent=c.text;for(const e of[wl,$('#still')])e.style.objectPosition=c.x+'% 50%';
-  $$('#bar2 button').forEach((b,j)=>{b.classList.toggle('on',j==i);b.setAttribute('aria-current',j==i)});if(wl.readyState){wl.currentTime=c.a+.02}}
-function toPart(i){const t=pin.getBoundingClientRect().top+scrollY,d=pin.offsetHeight-innerHeight;scrollTo({top:t+d*(i+.5)/C.length,behavior:calm||Math.abs(t-scrollY)>innerHeight*4?'auto':'smooth'})}
+  $('#load').textContent='';wl.src=src;wl.preload='auto';wl.addEventListener('loadedmetadata',()=>{wl.loop=true;wl.currentTime=.02},{once:true});wl.load()}
+for(const e of['seeked','playing'])wl.addEventListener(e,()=>wl.classList.add('ok'));
+function setPart(i){if(i==part)return;part=i;const c=C[i];$('#still').src=`clip${i}.jpg`;$('#ft').textContent=c.title;$('#fx').textContent=c.text;for(const e of[wl,$('#still')])e.style.objectPosition=c.x+'% 50%';}
 setPart(0);
 function reel(){const H=innerHeight,r=pin.getBoundingClientRect(),open=$('#film').open;
 
   if(r.top<H*2.5&&r.bottom>-H)getFilm();
   if(r.top>H||r.bottom<0||open){if(!wl.paused)wl.pause();return}
   const k=calm?1:clamp(1-r.top/H);$('.pin').style.clipPath=k<1?`inset(${(1-k)*22}% ${(1-k)*30}%)`:'none';
-  setPart(Math.min(C.length-1,Math.floor(clamp(-r.top/(r.height-H))*C.length)));
-  const c=C[part],t=wl.currentTime;if(wl.readyState>1&&!wl.seeking){if(t>c.b-.08||t<c.a-.2)wl.currentTime=c.a+.02;if(wl.paused&&!calm&&r.top<H*.6)wl.play().catch(()=>{})}
-  fills2.forEach((f,j)=>f.style.transform=`scaleX(${j<part?1:j==part&&wl.readyState?clamp((t-c.a)/(c.b-c.a)):0})`)}
+  /* plays by itself, from start to end and round again, for as long as someone stays here */
+  if(wl.readyState>1){const t=wl.currentTime;setPart(Math.max(0,C.findIndex(c=>t<c.b)));if(wl.paused&&!calm&&r.top<H*.6)wl.play().catch(()=>{})}}
 
 if($('#copy'))$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(ME.email);b.textContent='Email copied'}catch{b.textContent='Select it below'}setTimeout(()=>b.textContent='Copy my email',2200)};
 
@@ -804,7 +794,7 @@ if(calm){rot=-ME.lon*D2+.3;th=-.6;for(let i=0;i<40;i++)track.push([0,0]);track=[
 const photos=$$('.ph,.ab.me').map(e=>[e,$('img',e)]);if(calm)photos.forEach(p=>p[0].classList.add('on'));
 const stack=$$('.site').map(e=>[e,e.firstElementChild,$('.win',e)]);let last=-1;
 function scroll(){const s=scrollY,H=innerHeight;if(s==last)return;last=s;const max=document.documentElement.scrollHeight-H;
-  $('#bar').style.transform=`scaleY(${clamp(s/max)})`;document.body.classList.toggle('past',s>H*.4);
+  document.body.classList.toggle('past',s>H*.4);
   let on=0;secs.forEach((e,i)=>{if(e.getBoundingClientRect().top<H*.5)on=i});links.forEach((l,i)=>l.classList.toggle('on',i==on));const st=stack.filter(x=>x[0].getBoundingClientRect().top<40).length,inS=st&&$('#sites').getBoundingClientRect().bottom>60;document.body.classList.toggle('lit2',!!inS&&!!sites[Math.min(st,sites.length)-1][0].dark);document.body.classList.toggle('onsite',!!inS);
   if(calm){fills.forEach(f=>f[1].forEach(x=>x.style.opacity=1));gaps.forEach(g=>{g[0].classList.add('in','half');g[1].style.transform='none';g[2].style.top='100%'});return}
   for(const[e,w]of fills){const r=e.getBoundingClientRect();if(r.top>H*1.1||r.bottom<-50)continue;const k=clamp((H*.86-r.top)/(H*.36+r.height*.6))*(w.length+5);w.forEach((x,i)=>x.style.opacity=.13+.87*clamp((k-i)/5))}
