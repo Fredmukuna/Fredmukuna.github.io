@@ -29,7 +29,7 @@ const SPEC=[
  {id:'free',n:'Robotics',box:'.ab.free',late:1,w:[['h','h2','ME.about.1.title'],['p','p','ME.about.1.text']],m:'about 1',one:1,photo:1},
  {id:'notes',n:'Words above the notes',box:'.ab.notes',late:1,w:[['h','h','ME.about.2.title'],['p','p','ME.about.2.text']]},
  {id:'orbit',n:'Space and Earth',box:'.ab.orbit',late:1,w:[['h','h','ME.about.3.title'],['p','p','ME.about.3.text']]},
- {id:'end',n:'Contact',box:'.end',keep:1,w:[['h','h','.end h2'],['e','p','ME.email'],['gn','s','ME.socials.0.0'],['g','p','ME.socials.0.1'],['bn','s','ME.socials.1.0'],['b','p','ME.socials.1.1']],help:'Your email, then the links at the bottom of the page.'},
+ {id:'end',n:'Contact',box:'.end',keep:1,w:[['h','h','.end h2'],['e','p','ME.email'],['gn','s','ME.socials.0.0'],['g','p','ME.socials.0.1'],['bn','s','ME.socials.1.0'],['b','p','ME.socials.1.1'],...ME.icons.flatMap((_,i)=>[[`i${i}n`,'s',`ME.icons.${i}.0`],[`i${i}`,'p',`ME.icons.${i}.1`]])],help:'Your email, the links at the bottom of the page, then the four icons. Paste each link under its name.'},
  {id:'faces',n:'Changing faces',box:'.foot',keep:1,m:'faces',photo:1,face:1,help:'Add a photo and move it until the face fills the oval. It is turned into dots for you.'}];
 /* ---------- read and write one piece of words ---------- */
 const lines=e=>{let t='';for(const n of e.childNodes)t+=n.nodeName=='BR'?'\n':n.textContent;return t.trim()},put=(e,t)=>{e.textContent='';t.split('\n').forEach((x,i)=>{if(i)e.append(document.createElement('br'));e.append(x)})};
@@ -37,7 +37,7 @@ const path=p=>{const k=p.slice(3).split('.'),l=k.pop();return[k.reduce((o,x)=>o[
 const node=t=>{const[q,part]=t.split('/'),[s,i]=q.split('@'),e=$$(s)[+i||0];if(!e)return[];if(!part)return[e];const l=[...e.childNodes].filter(n=>n.nodeType==3&&n.textContent.trim());return[e,part=='last'?l.at(-1):l[0]]};
 function get(t){if(t.startsWith('fly '))return $$('.fp h2')[+t.slice(4)].textContent;if(t=='hero')return $$('.hero h1 b').map(b=>b.textContent.trim()).join(' ');if(t.startsWith('list ')){const[o,k]=path(t.slice(5));return o[k].join(', ')}if(t.startsWith('ME.')){const[o,k]=path(t);return o[k]}const[e,n]=node(t);return n?n.textContent.trim():e?lines(e):''}
 function set(t,v){v=String(v);if(t.startsWith('fly ')){const i=+t.slice(4);$$('.fp h2')[i].textContent=$$('.legs span')[i].textContent=v;return}if(t=='hero'){const b=$$('.hero h1 b span'),w=v.split(/\s+/).filter(Boolean),n=b.length;b.forEach((s,i)=>{const x=i<n-1?w[i]||'':w.slice(n-1).join(' ');s.textContent=x;s.parentElement.style.display=x?'':'none'});return}
- if(t.startsWith('list ')){const[o,k]=path(t.slice(5));o[k]=v.split(',').map(x=>x.trim()).filter(Boolean);if(!o[k].length)o[k]=[' '];return}if(t.startsWith('ME.')){const[o,k]=path(t);if(/(socials|links)\.\d+\.1$/.test(t)){if(v)o[k]=okLink(v)}else if(!/^ME\.(socials|email|name|place)/.test(t)||v)o[k]=v;return}
+ if(t.startsWith('list ')){const[o,k]=path(t.slice(5));o[k]=v.split(',').map(x=>x.trim()).filter(Boolean);if(!o[k].length)o[k]=[' '];return}if(t.startsWith('ME.')){const[o,k]=path(t);if(/icons\.\d+\.0$/.test(t))return;if(/(socials|links|icons)\.\d+\.1$/.test(t)){if(v)o[k]=okLink(v)}else if(!/^ME\.(socials|email|name|place)/.test(t)||v)o[k]=v;return}
  const[e,n]=node(t);if(!e)return;if(n)n.textContent=v?v+' ':'';else put(e,v);if(!v.trim()&&!n)e.style.display='none'}
 /* ---------- read and write photos and videos ---------- */
 const figsOf=s=>$$(s.sel||'figure',$(s.box)),cut=x=>x.replace(location.href.replace(/[^/]*$/,''),'');
