@@ -400,8 +400,7 @@ const ME={
     {title:"Space",art:14,text:"Star trails, turning through one long night",photos:[["c_s0.jpg","First step up: working on a drone"]]},
     {title:"Programming",art:3,text:"Small rules that make big patterns",photos:[["c_p0.jpg","A robot board, designed on my screen"],["c_t1.jpg","An Arduino learning board, ready for code"]]},
     {title:"Earth coordinates",art:9,text:"A satellite crossing the map, point by point",photos:[["c_e0.jpg","46.2° N, 6.1° E. Zambia meets Lesotho in Geneva"]]},
-    {title:"Technology",art:12,text:"Signals running through a circuit",photos:[["c_t0.jpg","A new part growing on the 3D printer"],["c_p1.jpg","Testing a board, with the phone filming"],["c_t2.jpg","Notes first, then the test"]]},
-    {title:"Maps",art:10,text:"Height drawn as contour lines",map:1}],
+    {title:"Technology",art:12,text:"Signals running through a circuit",photos:[["c_t0.jpg","A new part growing on the 3D printer"],["c_p1.jpg","Testing a board, with the phone filming"],["c_t2.jpg","Notes first, then the test"]]}],
   // the cities on the Maps card: name, longitude, latitude
   cities:[["Geneva",6.14,46.2],["Dubai",55.36,25.25],["Maseru",27.48,-29.31],["Nairobi",36.82,-1.29],["Cairo",31.24,30.04],["Cape Town",18.42,-33.92],["Lagos",3.38,6.52]],
   // the star map: each constellation is a group of skills. stars: [skill, x, y, note]; lines join stars by number; small stars have no name
@@ -506,7 +505,7 @@ $('#icons').innerHTML=ME.icons.map(([n,u])=>{const i=`<svg viewBox="0 0 24 24" a
 $('#soc').innerHTML=[['Wheel-Leg simulator',ME.simulator],...ME.socials].map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('');
 const tl=ME.tools.map(x=>`<span>${esc(x)}</span>`).join('');$('#tick').innerHTML=tl+tl+tl+tl;
 const card=(c,i,dup)=>`<div class="card" ${dup?'aria-hidden="true"':''}>${(c.photos||[]).map((q,k)=>`<img class="bw${k?"":" sh"}" src="${q[0]}" alt="" draggable="false" decoding="sync">`).join("")}<canvas class="real2${c.map?" flat":""}" width="700" height="900" data-f="${i}"></canvas><span class="cap"><h3>${esc(c.title)}</h3><span class="more"><span>${esc(c.photos?c.photos[0][1]:"How far is it from Lusaka? Tap for the next city")}</span></span></span></div>`;
-$('#rail').innerHTML=ME.fields.map((c,i)=>card(c,i)).join('')+ME.fields.map((c,i)=>card(c,i,1)).join('');
+$('#rail').innerHTML=ME.fields.map((c,i)=>card(c,i)).join('')+(d=>d+d)(ME.fields.map((c,i)=>card(c,i,1)).join(''));
 
 const sites=P.map((p,i)=>[p,i]).filter(x=>x[0].site);
 $('#sites').innerHTML=sites.map(([p,i])=>`<article class="site"><div style="background:${esc(p.site)};--fg:${p.dark?'#0d1420':'#fff'};--on:${p.dark?'#fff':'#0d1420'};color:var(--fg)"><div><span class="m">${esc(p.kind)}</span><h3 style="margin-top:14px">${esc(p.title)}</h3><p>${esc(p.text)}</p><small>${esc(p.part)}<br>${esc(p.with)}</small><nav aria-label="${esc(p.title)} links"><a class="pill" href="${esc(p.url)}" target="_blank" rel="noopener">Open the site</a>${p.repo?`<a class="pill" href="${esc(p.repo)}" target="_blank" rel="noopener">Code</a>`:''}</nav></div><div class="wrap"><a class="win" href="${esc(p.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${esc(p.image)}" alt="" loading="lazy"></a></div></div></article>`).join('');
