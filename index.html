@@ -172,8 +172,8 @@ section{position:relative;padding-inline:var(--pad)}
 .load{bottom:100px;right:auto;left:var(--pad)}}
 </style>
 <section class="film" id="robot" aria-label="The Wheel-Leg film"><div class="pin">
-  <div class="shot"><img id="still" src="clip0.jpg" alt=""><video id="wl" muted playsinline preload="none" aria-label="Wheel-Leg computer simulation"></video></div>
-  <div class="say2"><h3 id="ft"></h3><p id="fx"></p></div><button class="pill full" id="full">Full film with sound</button><p class="load m" id="load"></p></div></section>
+  <div class="shot"><img id="still" src="scene0.jpg" alt=""><video id="wl" muted playsinline preload="none" aria-label="Wheel-Leg computer simulation"></video></div>
+  <div class="say2"><h3 id="ft"></h3><p id="fx"></p></div><button class="pill full" id="full">Full film with sound</button></div></section>
 
 <section class="bench" id="bench"><h2 data-lit>On the<br>bench</h2><figure class="ph"><div><img src="ph-fit.jpg" alt="Hands fitting a 3D-printed robot leg beside a notebook, screws and a laptop showing the robot model" loading="lazy"></div><figcaption>Fitting printed parts, with the model open beside them</figcaption></figure><figure class="ph"><div><img src="ph-body.jpg" alt="A hand holding the white and black Wheel-Leg body with its board and wires on top" loading="lazy"></div><figcaption>The Wheel-Leg body, wired up</figcaption></figure><figure class="ph"><div><img src="ph-talk.jpg" alt="Fred Mukuna explaining something with a small circuit board in his hand" loading="lazy"></div><figcaption>Explaining the board</figcaption></figure><figure class="ph"><div><img src="ph-visit.jpg" alt="Fred Mukuna talking to a visitor across a table of robots and circuit boards" loading="lazy"></div><figcaption>Showing the robots to a visitor</figcaption></figure></section>
 
@@ -398,10 +398,14 @@ const ME={
     {title:"Wheel-Leg",kind:"Balancing robot",image:"wheel-leg-front.jpg",film:1,part:"Team project",with:"Control, simulation, AI",url:"https://plastal-bot-builders.github.io/RoboCoreDocumentation/wheel-leg/",go:"Try the simulator",repo:"https://github.com/Fredmukuna/Fredmukuna/blob/main/wheel-leg-robot.md",text:"A small 3D-printed robot that balances on two wheels and catches itself when it is pushed. In simulation, a small neural network learns to keep it standing."}],
   // the film, part by part: start and end in seconds, and which side a phone shows (0 to 100)
   film:[
-    {title:"3D-print it",a:0,b:2.3,x:90,text:"Learn advanced robotics on a robot you can 3D-print."},
-    {title:"Balance",a:2.3,b:4.2,x:78,text:"Two wheels always want to fall over. The motors must keep catching it."},
-    {title:"Simulation",a:4.2,b:6.1,x:76,text:"Test a move on the computer before the robot tries it."},
-    {title:"Wheel-Leg",a:6.1,b:8,x:86,text:"Balance, control, simulation and AI."}],
+    {title:"3D-print it",a:0,b:7,x:90,text:"Learn advanced robotics on a robot you can 3D-print."},
+    {title:"Balance",a:7,b:14.6,x:78,text:"Two wheels always want to fall over. The motors must keep catching it."},
+    {title:"Feedback control",a:14.6,b:25,x:89,text:"100 times a second, it measures its tilt and corrects it."},
+    {title:"Tune it yourself",a:25,b:32.6,x:75,text:"Change how strongly it reacts, then give it a push."},
+    {title:"Simulation",a:32.6,b:43.4,x:76,text:"Test a move on the computer before the robot tries it."},
+    {title:"AI",a:43.4,b:55.4,x:66,text:"A small neural network learns to balance by trying. By try 1,149, 9 of 9 are standing."},
+    {title:"One small robot",a:55.4,b:60.6,x:86,text:"One small robot to learn it all on."},
+    {title:"Wheel-Leg",a:60.6,b:65.4,x:86,text:"Balance, control, simulation and AI."}],
   about:[
     {title:"Fred Mukuna",image:"ph-me.jpg",look:"me",text:"I’m a creative, developer and maker from Lusaka, Zambia. Find my code on GitHub under Fredmukuna."},
     {title:"Robotics",image:"robocore-full.webp",look:"free",text:"Robots, a controller board and a coding app, made with the team at Plastal-Bot Builders."},
@@ -496,14 +500,13 @@ $$('dialog').forEach(d=>{$('.x',d).onclick=()=>d.close();d.addEventListener('clo
 
 /* ---------- showreel ---------- */
 const wl=$('#wl'),pin=$('.film');let src='',part=-1,asked=0;
-const FILE=innerWidth*Math.min(2,devicePixelRatio||1)<1400||navigator.connection?.saveData?'film8-720.mp4':'film8.mp4';
+const FILE=innerWidth*Math.min(2,devicePixelRatio||1)<1400||navigator.connection?.saveData?'film60-720.mp4':'film60.mp4';
 function playFilm(el){wl.pause();$('#filmbox').innerHTML=`<video src="${src||FILE}" autoplay controls playsinline style="object-fit:contain;background:#000"></video>`;grow($('#film'),el);$('#filmbox video').play().catch(()=>{})}
 $('#full').onclick=()=>playFilm($('.shot'));
-/* load the film once, whole, so jumping between parts is instant */
-async function getFilm(){if(asked)return;asked=1;try{const q=await fetch(FILE);if(!q.ok)throw 0;const rd=q.body.getReader(),bits=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;bits.push(value);n+=value.length;$('#load').textContent='Loading film, '+(n/1e6).toFixed(1)+' MB'}src=URL.createObjectURL(new Blob(bits,{type:'video/mp4'}))}catch{src=FILE}
-  $('#load').textContent='';wl.src=src;wl.preload='auto';wl.addEventListener('loadedmetadata',()=>{wl.loop=true;wl.currentTime=.02},{once:true});wl.load()}
+/* the film streams: it starts as soon as the first seconds have arrived, and stops loading ahead when nobody is near */
+function getFilm(){if(asked)return;asked=1;src=FILE;wl.loop=true;wl.preload='auto';wl.src=FILE;wl.load()}
 for(const e of['seeked','playing'])wl.addEventListener(e,()=>wl.classList.add('ok'));
-function setPart(i){if(i==part)return;part=i;const c=C[i];$('#still').src=`clip${i}.jpg`;$('#ft').textContent=c.title;$('#fx').textContent=c.text;for(const e of[wl,$('#still')])e.style.objectPosition=c.x+'% 50%';}
+function setPart(i){if(i==part)return;part=i;const c=C[i];$('#still').src=`scene${i}.jpg`;$('#ft').textContent=c.title;$('#fx').textContent=c.text;for(const e of[wl,$('#still')])e.style.objectPosition=c.x+'% 50%';}
 setPart(0);
 function reel(){const H=innerHeight,r=pin.getBoundingClientRect(),open=$('#film').open;
 
@@ -511,7 +514,8 @@ function reel(){const H=innerHeight,r=pin.getBoundingClientRect(),open=$('#film'
   if(r.top>H||r.bottom<0||open){if(!wl.paused)wl.pause();return}
   const k=calm?1:clamp(1-r.top/H);$('.pin').style.clipPath=k<1?`inset(${(1-k)*22}% ${(1-k)*30}%)`:'none';
   /* plays by itself, from start to end and round again, for as long as someone stays here */
-  if(wl.readyState>1){const t=wl.currentTime;setPart(Math.max(0,C.findIndex(c=>t<c.b)));if(wl.paused&&!calm&&r.top<H*.6)wl.play().catch(()=>{})}}
+  if(wl.readyState>1){const t=wl.currentTime;setPart(Math.max(0,C.findIndex(c=>t<c.b)));}
+  if(wl.paused&&!calm&&r.top<H*.6&&asked)wl.play().catch(()=>{})}
 
 if($('#copy'))$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(ME.email);b.textContent='Email copied'}catch{b.textContent='Select it below'}setTimeout(()=>b.textContent='Copy my email',2200)};
 
