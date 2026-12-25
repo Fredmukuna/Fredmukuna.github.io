@@ -1,4 +1,4 @@
-/* Joins the page to Fred's admin: puts his saved words, photos and videos in place, then starts the page.
+/* Puts the saved words, photos and videos in place, then starts the page.
    Notes, likes and comments are here too. If the saved copy cannot be reached, the page starts with what is written in index.html. */
 (()=>{
 const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -54,7 +54,7 @@ const WRITE={figs:(s,l)=>{const o=figsOf(s);if(s.one){if(!l.length)o[0].style.di
  sites:(s,l)=>{const old=ME.projects.filter(p=>p.site),rest=ME.projects.filter(p=>!p.site),col=[['#f2ae1e',1],['#0f3b2f'],['#2dd4bf',1],['#16267a'],['#70384e'],['#cf7a2b',1]];if(!l.length)return $('.sites').classList.add('off');ME.projects=[...l.map((m,i)=>{const b=old.find(p=>p.image==m.src)||old.find(p=>p.url&&p.url==m.u)||{kind:'Website',part:'',with:'',site:col[i%6][0],dark:col[i%6][1]};return{...b,title:m.c||'',text:m.t||'',url:okLink(m.u),image:okSrc(m.src)}}),...rest]},
  about:(s,l,i)=>{if(l[0])ME.about[i].image=okSrc(l[0].src)},faces:(s,l)=>{if(l.length)window.FACE_ORDER=l.map(m=>m.f).filter(n=>n>=0)}};
 const run=(T,s,...a)=>{const[k,i]=s.m.split(' ');return T[k](s,...a,...(i?[+i]:[]))};
-/* what the admin shows before anything is changed */
+/* the first version of every part */
 window.EDIT={read:()=>SPEC.map(s=>({id:s.id,n:s.n,help:s.help||'',keep:s.keep||s.inside||0,one:s.one||0,photo:s.photo||0,links:s.links||0,noadd:s.noadd||0,w:(s.w||[]).map(([k,z,t])=>[k,z,get(t)]),m:s.m?run(READ,s):null}))};
 const off=s=>{const e=$(s.box);if(e){e.classList.add('off');e.setAttribute('aria-hidden','true')}};
 function apply(page){const S=page&&page.s||{};for(const s of SPEC){const d=S[s.id];if(!d)continue;try{if(d.w)for(const[k,,t]of s.w||[])if(k in d.w)set(t,d.w[k]);if(d.m&&s.m)run(WRITE,s,d.m);if(d.off&&!s.keep&&!s.late)off(s);if(d.x?.length&&!s.late){const e=document.createElement('section');e.className='more';e.innerHTML=d.x.filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('');$(s.box).after(e)}}catch(e){console.warn('Could not change',s.id,e)}}return S}
