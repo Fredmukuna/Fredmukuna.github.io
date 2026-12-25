@@ -239,6 +239,7 @@ section{position:relative;padding-inline:var(--pad)}
 .wrap{perspective:1500px}
 .win{display:block;border-radius:12px;overflow:hidden;background:#e9e7e1;box-shadow:0 40px 90px -20px #0009;will-change:transform}
 .win::before{content:"";display:block;height:30px;background:radial-gradient(circle at 18px 15px,#b9b5ab 5px,#0000 5.5px),radial-gradient(circle at 36px 15px,#b9b5ab 5px,#0000 5.5px),radial-gradient(circle at 54px 15px,#b9b5ab 5px,#0000 5.5px),#e9e7e1}
+.win.demo>div{aspect-ratio:1373/900}@media(max-width:800px){.win.demo>div{aspect-ratio:auto;height:39svh}}
 .win img{display:block;width:100%;aspect-ratio:1373/858;object-fit:cover}
 @media(max-width:800px){.site>div{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;padding:84px var(--pad) 24px}.wrap{order:-1}.site p{margin-top:14px}.site small{margin-top:10px}.site nav{margin-top:20px}.site h3{font-size:clamp(38px,12vw,60px)}.win::before{height:22px;background-position:0 -4px}}
 </style>
@@ -417,7 +418,7 @@ const ME={
      lines:[[5,6],[6,7],[7,8],[8,5],[4,5],[4,6],[4,7],[4,8],[5,0],[6,1],[8,2],[7,3],[9,10],[11,12],[13,14],[15,16]],links:[["RoboCore files","https://github.com/Plastal-Bot-Builders/RoboCoreDocumentation"]]}],
   // site:"#colour" also puts a project in the Websites section, on that background colour
   projects:[
-    {title:"RoboCore IDE",kind:"Coding app",image:"site-ide.jpg",site:"#f2ae1e",dark:1,part:"Team project. I built the Windows app.",with:"Blocks, Arduino C++",url:"https://www.plastalbotbuilders.com/robocore/ide",repo:"https://github.com/Plastal-Bot-Builders/robocore-ide",text:"Young makers stack blocks and get real C++ for their robot, with a learning partner called Cog who gives hints before answers."},
+    {title:"RoboCore IDE",kind:"Coding app",image:"site-ide.jpg",site:"#f2ae1e",dark:1,demo:1,page:"robocore-ide.html",part:"My role: Software Lead",with:"Blocks, Arduino C++, Cog",url:"https://www.plastalbotbuilders.com/robocore/ide",repo:"https://github.com/Plastal-Bot-Builders/robocore-ide",text:"Students stack blocks, get real C++, and send it to a robot they built. Made in Zambia for schools, with a helper called Cog who gives hints before answers."},
     {title:"iPOS",kind:"Point of sale",image:"site-ipos.jpg",site:"#0f3b2f",part:"Design and code",with:"React, Vite, Supabase",url:"https://ipossystem.vercel.app",repo:"https://github.com/Fredmukuna/ipossystem",text:"Till, stock, staff and accounts for Zambian shops in one app. It keeps selling when the internet goes off."},
     {title:"myMaket",kind:"Marketplace",image:"site-mymaket.jpg",site:"#2dd4bf",dark:1,part:"Design and code",with:"Next.js, Tailwind CSS, Supabase",url:"https://mymaket.vercel.app",repo:"https://github.com/Fredmukuna/mymaket",text:"A marketplace where African creators open their own store and sell clothing, courses, tickets and downloads."},
     {title:"Alphatech",kind:"College portal",image:"site-alphatech.jpg",site:"#16267a",part:"Design and code",with:"React, TypeScript, Supabase",url:"https://alphatechonlinelearning.vercel.app",repo:"https://github.com/Fredmukuna/schoolportal",text:"One portal that runs a computer college: live classes, assignments, timed exams, payments and certificates."},
@@ -505,7 +506,7 @@ const card=(c,i,dup)=>`<div class="card" ${dup?'aria-hidden="true"':''}>${(c.pho
 $('#rail').innerHTML=ME.fields.map((c,i)=>card(c,i)).join('')+(d=>d+d)(ME.fields.map((c,i)=>card(c,i,1)).join(''));
 
 const sites=P.map((p,i)=>[p,i]).filter(x=>x[0].site);
-$('#sites').innerHTML=sites.map(([p,i])=>`<article class="site"><div style="background:${esc(p.site)};--fg:${p.dark?'#0d1420':'#fff'};--on:${p.dark?'#fff':'#0d1420'};color:var(--fg)"><div><span class="m">${esc(p.kind)}</span><h3 style="margin-top:14px">${esc(p.title)}</h3><p>${esc(p.text)}</p><small>${esc(p.part)}<br>${esc(p.with)}</small><nav aria-label="${esc(p.title)} links"><a class="pill" href="${esc(p.url)}" target="_blank" rel="noopener">Open the site</a>${p.repo?`<a class="pill" href="${esc(p.repo)}" target="_blank" rel="noopener">Code</a>`:''}</nav></div><div class="wrap"><a class="win" href="${esc(p.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${esc(p.image)}" alt="" loading="lazy"></a></div></div></article>`).join('');
+$('#sites').innerHTML=sites.map(([p,i])=>`<article class="site"><div style="background:${esc(p.site)};--fg:${p.dark?'#0d1420':'#fff'};--on:${p.dark?'#fff':'#0d1420'};color:var(--fg)"><div><span class="m">${esc(p.kind)}</span><h3 style="margin-top:14px">${esc(p.title)}</h3><p>${esc(p.text)}</p><small>${esc(p.part)}<br>${esc(p.with)}</small><nav aria-label="${esc(p.title)} links">${p.page?`<a class="pill" href="${esc(p.page)}">See how it works</a>`:''}<a class="pill" href="${esc(p.url)}" target="_blank" rel="noopener">Open the site</a>${p.repo?`<a class="pill" href="${esc(p.repo)}" target="_blank" rel="noopener">Code</a>`:''}</nav></div><div class="wrap">${p.demo?`<div class="win demo"><div data-blocks></div></div>`:`<a class="win" href="${esc(p.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${esc(p.image)}" alt="" loading="lazy"></a>`}</div></div></article>`).join('');
 $('#about').innerHTML=ME.about.map(a=>a.look=='notes'?`<article class="ab notes" id="notes"><div class="np"><b aria-hidden="true">My notes</b><div class="nr"><header><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></header>${(window.noteList&&noteList())??ME.notes.map(([f,w,t,d])=>`<figure style="--a:${w}"><img src="${f}" alt="${esc(t)}" loading="lazy"><figcaption>${esc(t)}${d?`<small>${esc(d)}</small>`:''}</figcaption></figure>`).join('')}</div></div></article>`:`<article class="ab ${a.look||''}" data-lit><canvas width="600" height="720"></canvas><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></article>`).join('');
 $$('.ab').forEach((e,i)=>{const c=$('canvas',e);if(!c)return;if(ME.about[i].look=='free'){c.width=1500;c.height=889}if(!/orbit/.test(ME.about[i].look))pic(c,ME.about[i],2)});
 $$('[data-fill]').forEach(e=>e.innerHTML=e.textContent.trim().split(/\s+/).map(w=>`<span>${esc(w)}</span>`).join(' '));
@@ -839,6 +840,7 @@ let pt=performance.now();(function loop(n){const dt=Math.min(.05,Math.max(0,(n-p
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:calm?'auto':'smooth'})}));
 }
 </script>
-<script src="edit.js?v=24"></script>
+<script src="edit.js?v=25"></script>
+<script src="blocks.js?v=1" defer></script>
 </body>
 </html>

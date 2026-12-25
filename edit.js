@@ -90,7 +90,7 @@ function count(){let ls;try{ls=localStorage;if(location.hash=='#notme'){ls.fredN
  setTimeout(send,2500);addEventListener('scroll',()=>{t=t||setTimeout(()=>{t=0;look();if(far-sent>1)send()},3000)},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden&&sent>=0)send()})}
 /* ---------- start ---------- */
 let begun=0;function begin(d,save){if(begun)return;begun=1;let S={};if(d){NOTES=d.notes||null;S=apply(d.page)}
- document.body.append(Object.assign(document.createElement('script'),{textContent:$('#main').textContent}));after(S);if(NOTES)social();if(window.SB)count();const f=document.createElement('script');f.src='footer.js?v=23';document.body.append(f)}
+ document.body.append(Object.assign(document.createElement('script'),{textContent:$('#main').textContent}));window.BLOCKS&&BLOCKS();after(S);if(NOTES)social();if(window.SB)count();const f=document.createElement('script');f.src='footer.js?v=23';document.body.append(f)}
 if(window.HOLD)return;
 let old=null;try{old=JSON.parse(localStorage.fredSite||'null')}catch{}
 const go=window.EARLY||(window.SB?ask('get_site',{p_visitor:me},6000):Promise.reject());
