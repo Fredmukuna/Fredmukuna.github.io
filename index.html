@@ -840,6 +840,8 @@ function scroll(){const s=scrollY,H=innerHeight;if(s==last)return;last=s;const m
   {const w=$('.wide .ph>div'),k=clamp((H-w.getBoundingClientRect().top)/(H*.8));w.style.setProperty('--c',((1-k)*(1-k)*22).toFixed(2)+'%')}
   for(const[e,l,n]of gaps){const r=e.getBoundingClientRect(),k=clamp((H*.6-r.top)/r.height);l.style.transform=`scaleY(${k})`;n.style.top=k*100+'%';e.classList.toggle('in',k>.985);e.classList.toggle('half',k>.45)}}
 function size(){measure();last=-1}
+/* a link such as #sites: pictures above can still change height while loading, so land again until things settle */
+if(/^#[a-z]+$/.test(location.hash)&&$(location.hash)){let on=1;['wheel','touchstart','keydown','pointerdown'].forEach(k=>addEventListener(k,()=>on=0,{once:true,passive:true}));const go=()=>{if(on)$(location.hash)?.scrollIntoView({behavior:'instant'})};[0,300,900,1800].forEach(t=>setTimeout(go,t));addEventListener('load',go)}
 let lw=0,lh=0;addEventListener('resize',()=>{if(innerWidth==lw&&Math.abs(innerHeight-lh)<120)return;lw=innerWidth;lh=innerHeight;size()});
 size();document.fonts?.ready.then(size);addEventListener('load',size);
 let pt=performance.now();(function loop(n){const dt=Math.min(.05,Math.max(0,(n-pt)/1000));pt=n;scroll();strip(dt,n);breakin(dt,n);reel(n);drift(n);draw(dt,n);requestAnimationFrame(loop)})(pt);
