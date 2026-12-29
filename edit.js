@@ -17,7 +17,7 @@ const SPEC=[
  {id:'robot',n:'Robot video',box:'.film',m:'film',one:1,help:'One video that plays by itself. The words show under it on phones.'},
  {id:'bench',n:'On the bench',box:'.bench',w:[['h','h','.bench h2']],m:'figs'},
  {id:'play',n:'Drive my robot',box:'.play',w:[['h','h','.play h2'],['p','p','.play .how2']]},
- {id:'sites',n:'Websites',box:'.sites',m:'sites',photo:1,links:1,help:'Each picture is one website.'},
+ {id:'sites',n:'Projects',box:'.sites',m:'sites',photo:1,links:1,help:'Each picture is one project.'},
  {id:'skills',n:'Skills',box:'.sky',w:[['h','p','.sky h2/first'],...star],help:'Leave a skill’s name empty to take its star away.'},
  {id:'trip',n:'Lusaka',box:'.trip',w:[['h','h','.tp h2'],['w','h','.wt h3'],['p','p','.wt p']],m:'figs',sel:'figure:not(.won)'},
  {id:'win',n:'Winner photo',box:'.trip',inside:1,m:'figs',sel:'.won',one:1,photo:1},
@@ -56,7 +56,7 @@ const WRITE={figs:(s,l)=>{const o=figsOf(s);if(s.one){if(!l.length)o[0].style.di
  about:(s,l,i)=>{if(l[0])ME.about[i].image=okSrc(l[0].src)},faces:(s,l)=>{if(l.length)window.FACE_ORDER=l.map(m=>m.d?[m.d,.5]:m.f).filter(n=>n!=null)}};
 const run=(T,s,...a)=>{const[k,i]=s.m.split(' ');return T[k](s,...a,...(i?[+i]:[]))};
 /* how far down the page someone went: the parts, top to bottom */
-const ORDER=['home','cards','intro','real','robot','bench','play','sites','skills','trip','gen','award','me','notes','end'];
+const ORDER=['home','cards','intro','real','robot','bench','play','sites','trip','gen','award','me','notes','skills','end'];
 /* the first version of every part */
 window.EDIT={read:()=>SPEC.map(s=>({id:s.id,n:s.n,help:s.help||'',keep:s.keep||s.inside||0,one:s.one||0,photo:s.photo||0,links:s.links||0,face:s.face||0,g:ORDER.indexOf(s.id)+1,w:(s.w||[]).map(([k,z,t])=>[k,z,get(t)]),m:s.m?run(READ,s):null}))};
 const off=s=>{const e=$(s.box);if(e){e.classList.add('off');e.setAttribute('aria-hidden','true')}};
