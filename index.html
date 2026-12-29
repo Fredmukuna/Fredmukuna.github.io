@@ -187,7 +187,6 @@ section{position:relative;padding-inline:var(--pad)}
 .load{position:absolute;right:var(--pad);bottom:88px;font-variant-numeric:tabular-nums}
 .film .load:empty{display:none}.full{position:absolute;right:var(--pad);bottom:36px;min-height:40px;background:#000;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 @media(max-width:800px){.full{right:auto;left:var(--pad);bottom:44px}}
-.onsite .veil{opacity:0}.lit2 .logo{color:#0d1420}.lit2 .side a,.lit2 .side a:hover,.lit2 .side a.on{color:#0d1420}.veil{transition:opacity .3s}.logo{transition:color .3s}
 @media(max-width:800px){.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(#000 18%,#0000 26%)}.shot{width:100%;aspect-ratio:auto;height:60svh;margin:0;-webkit-mask:linear-gradient(#000 88%,#0000);mask:linear-gradient(#000 88%,#0000)}.pin{justify-content:flex-start}
 .say2{display:block;padding:8px var(--pad)}.say2 h3{font-size:38px}.say2 p{margin-top:10px;font-size:18px;line-height:1.35}
 .load{bottom:100px;right:auto;left:var(--pad)}}
@@ -228,20 +227,24 @@ section{position:relative;padding-inline:var(--pad)}
 </section>
 
 <style>
-.sites{padding:0}
-.site{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;opacity:.999;background:#000}
-.site>div{height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:4vw;align-items:center;padding:84px calc(var(--pad) + 40px) 40px var(--pad);transform-origin:50% 0}
-.site h3{font-size:clamp(44px,5.6vw,104px);letter-spacing:-.04em;line-height:.92}
-.site p{margin:22px 0 0;font-size:clamp(17px,1.45vw,22px);line-height:1.4;max-width:24em}
+.sites{padding:clamp(90px,17vh,190px) 0 clamp(70px,13vh,150px);background:#000;opacity:.999;overflow-anchor:none;scroll-margin-top:0}
+/* the project list: tap a name and the row opens in that project's own colour */
+.site{--fg:#0d1420;--on:#fff;padding-inline:var(--pad);position:relative;transition:background-color .5s,color .4s}.site::before{content:"";position:absolute;left:var(--pad);right:var(--pad);top:0;height:2px;background:#6f6e6a}.site:last-child::after{content:"";position:absolute;left:var(--pad);right:var(--pad);bottom:0;height:2px;background:#6f6e6a}
+.site.open{background:var(--c);color:var(--fg)}.site.open::before,.site.open::after,.site.open+.site::before{opacity:0}
+.site .row{display:flex;justify-content:space-between;align-items:center;gap:18px;width:100%;padding:clamp(12px,2.4vh,26px) 0 clamp(15px,2.8vh,30px);text-align:left;font:inherit;letter-spacing:inherit;touch-action:manipulation}.site .row>span:first-child{transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.site .who2{display:flex;align-items:center;gap:clamp(12px,1.6vw,26px);font-size:var(--txt);font-weight:400;letter-spacing:0;line-height:1.2;text-align:right}.site .who2 i{flex:none;position:relative;width:26px;height:26px}.site .who2 i::before,.site .who2 i::after{content:"";position:absolute;left:3px;right:3px;top:12px;height:2px;background:currentColor;transition:transform .45s cubic-bezier(.16,1,.3,1)}.site .who2 i::after{transform:rotate(90deg)}.site.open .who2 i::after{transform:none}
+@media(hover:hover){.sites:has(.row:hover) .site:not(.open) .row:not(:hover){color:#8b8a87}.site .row{transition:color .3s}.site:not(.open) .row:hover>span:first-child{transform:translateX(.22em)}}
+.site .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s cubic-bezier(.16,1,.3,1)}.site .fold>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility .65s}.site.open .fold{grid-template-rows:1fr}.site.open .fold>div{visibility:visible}
+.site .in2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:4vw;align-items:end;padding:clamp(8px,2vh,24px) 0 clamp(44px,8vh,84px)}.site .row:focus-visible{outline-offset:-2px}
+.site p{margin:14px 0 0;font-size:clamp(17px,1.45vw,22px);line-height:1.4;max-width:24em}
 .site small{display:block;margin-top:18px;font-size:15px;line-height:1.5}
 .site nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .site .pill{background:var(--fg);color:var(--on)}.site .pill+.pill{background:none;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg)}
-.wrap{perspective:1500px}
-.win{display:block;border-radius:12px;overflow:hidden;background:#e9e7e1;box-shadow:0 40px 90px -20px #0009;will-change:transform}
+.win{display:block;border-radius:12px;overflow:hidden;background:#e9e7e1;box-shadow:0 26px 60px -22px #0009}
 .win::before{content:"";display:block;height:30px;background:radial-gradient(circle at 18px 15px,#b9b5ab 5px,#0000 5.5px),radial-gradient(circle at 36px 15px,#b9b5ab 5px,#0000 5.5px),radial-gradient(circle at 54px 15px,#b9b5ab 5px,#0000 5.5px),#e9e7e1}
 .win.demo>div{aspect-ratio:1373/900}@media(max-width:800px){.win.demo>div{aspect-ratio:auto;height:39svh}}
 .win img{display:block;width:100%;aspect-ratio:1373/858;object-fit:cover}
-@media(max-width:800px){.site>div{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;padding:84px var(--pad) 24px}.wrap{order:-1}.site p{margin-top:14px}.site small{margin-top:10px}.site nav{margin-top:20px}.site h3{font-size:clamp(38px,12vw,60px)}.win::before{height:22px;background-position:0 -4px}}
+@media(max-width:800px){.site .in2{grid-template-columns:minmax(0,1fr);gap:28px}.site .who2{max-width:8.4em;font-size:15px}.site .who2 i{width:22px}.site small{margin-top:10px}.site nav{margin-top:20px}.win::before{height:22px;background-position:0 -4px}}
 </style>
 <section class="sites" id="sites" aria-label="Websites and apps"></section>
 
@@ -365,7 +368,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1}
 .hero h1{font-size:var(--hero);letter-spacing:-.02em;line-height:1}
 .bench h2,.play h2,.end h2,.ab.orbit h3,.skp h3{font-size:var(--big);font-weight:600;letter-spacing:-.02em;line-height:1;text-transform:uppercase}
 .ab.orbit h3{max-width:7em}
-.site h3{font-size:var(--big);font-weight:600;letter-spacing:-.02em;line-height:.95}
+.site h3{font-size:clamp(40px,8vw,150px);font-weight:600;letter-spacing:-.045em;line-height:.98}
 .real h2,.quote h2,.intro .big,.ab.me h3{font-size:var(--mid);font-weight:500;letter-spacing:-.02em;line-height:1.05}
 .card h3,.ab h3,.award h3,.say2 h3{font-size:var(--sm);font-weight:600;letter-spacing:-.02em;line-height:1}
 .real p,.award .tx p,.play .how2,.site p,.wt p,.sky h2{font-size:var(--lead);font-weight:400;letter-spacing:0;line-height:1.2}
@@ -506,7 +509,14 @@ const card=(c,i,dup)=>`<div class="card" ${dup?'aria-hidden="true"':''}>${(c.pho
 $('#rail').innerHTML=ME.fields.map((c,i)=>card(c,i)).join('')+(d=>d+d)(ME.fields.map((c,i)=>card(c,i,1)).join(''));
 
 const sites=P.map((p,i)=>[p,i]).filter(x=>x[0].site);
-$('#sites').innerHTML=sites.map(([p,i])=>`<article class="site"><div style="background:${esc(p.site)};--fg:${p.dark?'#0d1420':'#fff'};--on:${p.dark?'#fff':'#0d1420'};color:var(--fg)"><div><span class="m">${esc(p.kind)}</span><h3 style="margin-top:14px">${esc(p.title)}</h3><p>${esc(p.text)}</p><small>${esc(p.part)}<br>${esc(p.with)}</small><nav aria-label="${esc(p.title)} links">${p.page?`<a class="pill" href="${esc(p.page)}">See how it works</a>`:''}<a class="pill" href="${esc(p.url)}" target="_blank" rel="noopener">Open the site</a>${p.repo?`<a class="pill" href="${esc(p.repo)}" target="_blank" rel="noopener">Code</a>`:''}</nav></div><div class="wrap">${p.demo?`<div class="win demo"><div data-blocks></div></div>`:`<a class="win" href="${esc(p.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${esc(p.image)}" alt="" loading="lazy"></a>`}</div></div></article>`).join('');
+/* "My role: Software Lead" shows as "Software Lead" beside the name; the full line is inside the row */
+const job=p=>(p.part||p.kind||'').replace(/^my role:\s*/i,'').split(/\.\s/)[0].replace(/\.$/,'');
+$('#sites').innerHTML=sites.map(([p,i])=>`<article class="site" style="--c:${esc(p.site)};--fg:${p.dark?'#0d1420':'#fff'};--on:${p.dark?'#fff':'#0d1420'}"><h3><button class="row" type="button" aria-expanded="false" aria-controls="site${i}"><span>${esc(p.title)}</span><span class="who2">${esc(job(p))}<i aria-hidden="true"></i></span></button></h3><div class="fold" id="site${i}"><div><div class="in2"><div><span class="m">${esc(p.kind)}</span><p>${esc(p.text)}</p><small>${esc(p.part)}<br>${esc(p.with)}</small><nav aria-label="${esc(p.title)} links">${p.page?`<a class="pill" href="${esc(p.page)}">See how it works</a>`:''}<a class="pill" href="${esc(p.url)}" target="_blank" rel="noopener">Open the site</a>${p.repo?`<a class="pill" href="${esc(p.repo)}" target="_blank" rel="noopener">Code</a>`:''}</nav></div>${p.demo?`<div class="win demo"><div data-blocks></div></div>`:`<a class="win" href="${esc(p.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${esc(p.image)}" alt="" loading="lazy"></a>`}</div></div></div></article>`).join('');
+$('#sites').addEventListener('click',e=>{const b=e.target.closest('.row');if(!b)return;const r=b.closest('.site'),was=r.classList.contains('open'),y=b.getBoundingClientRect().top;
+  $$('.site').forEach(x=>{const o=x==r&&!was;x.classList.toggle('open',o);$('.row',x).setAttribute('aria-expanded',o)});
+  /* keep the tapped name still while another row closes above it; a wheel or a finger takes over */
+  let go=1;const stop=()=>go=0,t0=performance.now();['wheel','touchmove','keydown'].forEach(k=>addEventListener(k,stop,{once:true,passive:true}));
+  const hold=t=>{const d=b.getBoundingClientRect().top-y;if(go&&Math.abs(d)>.5)scrollBy({top:d,behavior:'instant'});last=-1;scroll();if(go&&t-t0<760)requestAnimationFrame(hold)};requestAnimationFrame(hold)});
 $('#about').innerHTML=ME.about.map(a=>a.look=='notes'?`<article class="ab notes" id="notes"><div class="np"><b aria-hidden="true">My notes</b><div class="nr"><header><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></header>${(window.noteList&&noteList())??ME.notes.map(([f,w,t,d])=>`<figure style="--a:${w}"><img src="${f}" alt="${esc(t)}" loading="lazy"><figcaption>${esc(t)}${d?`<small>${esc(d)}</small>`:''}</figcaption></figure>`).join('')}</div></div></article>`:`<article class="ab ${a.look||''}" data-lit><canvas width="600" height="720"></canvas><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></article>`).join('');
 $$('.ab').forEach((e,i)=>{const c=$('canvas',e);if(!c)return;if(ME.about[i].look=='free'){c.width=1500;c.height=889}if(!/orbit/.test(ME.about[i].look))pic(c,ME.about[i],2)});
 $$('[data-fill]').forEach(e=>e.innerHTML=e.textContent.trim().split(/\s+/).map(w=>`<span>${esc(w)}</span>`).join(' '));
@@ -803,10 +813,10 @@ function paint(t,dt){if(hold===null){push=clamp(push*.93,-.035,.035);rot+=dt*.07
  ring(true);flame(true);if(front)rocket();see(...P0);if(!hid)label(rx,ry+(ry<Y0?-1:1)*Rr*.3,coord(la,'N','S')+', '+coord(lo,'E','W'),near?'Passing near '+ME.place.split(',')[0]:isLand(lo,la)?'Over land':'Over the ocean',1,Rr*.16);g.globalAlpha=1}
 if(calm){rot=-ME.lon*D2+.3;th=-.6;for(let i=0;i<40;i++)track.push([0,0]);track=[];paint(1,0)}else new IntersectionObserver(v=>{const n=v[0].isIntersecting;if(n&&!on){on=true;last=performance.now();const f=q=>{if(!on)return;paint(q/1000,Math.min(.05,Math.max(0,q-last)/1000));last=q;requestAnimationFrame(f)};requestAnimationFrame(f)}else if(!n)on=false},{rootMargin:'10%'}).observe(c)}
 const photos=$$('.ph,.ab.me').map(e=>[e,$('img,video',e)]);if(calm)photos.forEach(p=>p[0].classList.add('on'));
-const stack=$$('.site').map(e=>[e,e.firstElementChild,$('.win',e)]);let last=-1;
+let last=-1;
 function scroll(){const s=scrollY,H=innerHeight;if(s==last)return;last=s;const max=document.documentElement.scrollHeight-H;
   document.body.classList.toggle('past',s>H*.4);
-  let on=0;secs.forEach((e,i)=>{if(e.getBoundingClientRect().top<H*.5)on=i});links.forEach((l,i)=>l.classList.toggle('on',i==on));const st=stack.filter(x=>x[0].getBoundingClientRect().top<40).length,inS=st&&$('#sites').getBoundingClientRect().bottom>60;document.body.classList.toggle('lit2',!!inS&&!!sites[Math.min(st,sites.length)-1][0].dark);document.body.classList.toggle('onsite',!!inS);
+  let on=0;secs.forEach((e,i)=>{if(e.getBoundingClientRect().top<H*.5)on=i});links.forEach((l,i)=>l.classList.toggle('on',i==on));
   if(calm){fills.forEach(f=>f[1].forEach(x=>x.style.opacity=1));gaps.forEach(g=>{g[0].classList.add('in','half');g[1].style.transform='none';g[2].style.top='100%'});return}
   for(const[e,w]of fills){const r=e.getBoundingClientRect();if(r.top>H*1.1||r.bottom<-50)continue;const k=clamp((H*.86-r.top)/(H*.36+r.height*.6))*(w.length+5);w.forEach((x,i)=>x.style.opacity=.13+.87*clamp((k-i)/5))}
   for(const e of lits){const r=e.getBoundingClientRect();if(r.top<H*1.2&&r.bottom>-50)e.style.opacity=.1+.9*clamp((H*.97-r.top)/(H*.3))}
@@ -828,9 +838,6 @@ function scroll(){const s=scrollY,H=innerHeight;if(s==last)return;last=s;const m
   {const b=gen.getBoundingClientRect();if(!calm&&b.top<H&&b.bottom>0){const t=clamp(-b.top/(b.height-H)),W=innerWidth,L=$('#r6').scrollWidth-W*1.15;$('#r6').style.transform=`translateX(${-t*L}px)`;$('#gw').style.transform=`translate(${W*.12-t*Math.max(0,$('#gw').offsetWidth-W*.8)}px,-50%)`;gF.forEach(e=>{const q=e.getBoundingClientRect(),c=(q.left+q.width/2)/W;e.classList.toggle('on',W<800?c>0&&c<1:c>.05&&c<.8)})}}
   for(const[e,m]of photos){const b=e.getBoundingClientRect();if(b.bottom<-80||b.top>H+80)continue;const k=(b.top+b.height/2)/H;e.classList.toggle('on',k>.12&&k<.74);if(m)m.style.setProperty('--p',((k-.5)*-9).toFixed(2)+'%')}
   {const w=$('.wide .ph>div'),k=clamp((H-w.getBoundingClientRect().top)/(H*.8));w.style.setProperty('--c',((1-k)*(1-k)*22).toFixed(2)+'%')}
-  /* websites: each one tilts up into place, then shrinks back as the next slides over it */
-  stack.forEach(([e,d,w],i)=>{const t=e.getBoundingClientRect().top;if(t>H)return;const k=clamp(1-t/H),n=stack[i+1]?clamp(1-stack[i+1][0].getBoundingClientRect().top/H):0,z=1-(1-k)**2;
-    w.style.transform=`rotateX(${(1-z)*32}deg) rotateY(${-7*(1-n)*z}deg) translateY(${(1-z)*90}px)`;d.style.transform=n?`scale(${1-n*.1})`:'none';d.style.filter=n?`brightness(${1-n*.5})`:'none'});
   for(const[e,l,n]of gaps){const r=e.getBoundingClientRect(),k=clamp((H*.6-r.top)/r.height);l.style.transform=`scaleY(${k})`;n.style.top=k*100+'%';e.classList.toggle('in',k>.985);e.classList.toggle('half',k>.45)}}
 function size(){measure();last=-1}
 let lw=0,lh=0;addEventListener('resize',()=>{if(innerWidth==lw&&Math.abs(innerHeight-lh)<120)return;lw=innerWidth;lh=innerHeight;size()});
