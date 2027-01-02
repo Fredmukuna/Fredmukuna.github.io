@@ -1,0 +1,62 @@
+{
+ "id": "/mpombwa/",
+ "name": "Mpombwa",
+ "short_name": "Mpombwa",
+ "description": "Street football in Lusaka. Made by Herve.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#0d0704",
+ "theme_color": "#0d0704",
+ "lang": "en",
+ "categories": [
+  "games",
+  "sports"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "art/1.jpg",
+   "sizes": "1600x730",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "A goal on the dust"
+  },
+  {
+   "src": "art/3.jpg",
+   "sizes": "1600x735",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "Riding through the flood"
+  },
+  {
+   "src": "art/6.jpg",
+   "sizes": "1600x765",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "The city at night"
+  }
+ ]
+}
